@@ -1,19 +1,29 @@
 #' Create a banded radial pattern fill
 #'
-#' Creates a grid pattern consisting of concentric circular bands of solid
-#' colors. The first color forms the innermost circle, and subsequent colors
-#' form bands extending outward from the specified center.
+#' Creates a grid pattern consisting of concentric circular or elliptical bands
+#' of solid colors. The first color forms the innermost band, and subsequent
+#' colors form bands extending outward from the specified center.
 #'
 #' @param colours A character vector of colors, ordered from the center outward.
 #' @param x,y Numeric values or [grid::unit()] objects specifying the center of
-#'   the concentric circles within the pattern bounding box.
+#'   the concentric bands within the pattern bounding box. The center may lie
+#'   outside the pattern bounding box, although some inner bands may then fall
+#'   entirely outside the filled shape.
 #' @param default.units A string giving the default units for `x` and `y` when
 #'   either is supplied as a numeric value. See [grid::unit()].
+#' @param aspect A positive number specifying the ratio of the horizontal to
+#'   vertical semiaxis lengths before rotation. A value of `1` produces circles,
+#'   values greater than `1` produce horizontally elongated ellipses, and values
+#'   less than `1` produce vertically elongated ellipses.
+#' @param angle A number giving the counterclockwise rotation angle of the
+#'   ellipses, in physical degrees. Relevant only if `aspect` is not `1`.
 #' @param extend A positive number controlling the relative width of the
 #'   outermost band. A value of `1` gives all bands equal radial widths. Values
 #'   greater than `1` make the outermost band wider, with the intervening band
 #'   boundaries redistributed accordingly. For example, `extend = 1.5` makes the
-#'   outermost band 1.5 times its equal-width size.
+#'   outermost band 1.5 times its equal-width size. This can be useful when
+#'   clipping to an irregular shape leaves little of the outermost color
+#'   visible.
 #' @param weights An optional positive numeric vector specifying the relative
 #'   radial widths of the bands. Must have the same length as `colours`. If
 #'   `NULL`, the bands have equal nominal radial widths, subject to `extend`.
@@ -29,24 +39,8 @@
 #' @details
 #' The outer radius is calculated when the pattern is drawn as the distance
 #' from the specified center to the farthest corner of the pattern bounding
-#' box. This ensures that the outermost circle covers the complete bounding
+#' box. This ensures that the outermost band covers the complete bounding
 #' box and, consequently, the complete grob being filled.
-#'
-#' Band widths are measured in physical units, so the bands remain circular
-#' rather than becoming elliptical when the pattern bounding box is not
-#' square.
-#'
-#' With the default `extend = 1`, all bands have equal radial widths. Values
-#' greater than `1` increase the width of the outermost band while preserving
-#' the radius of the innermost circle and evenly redistributing the
-#' intervening boundaries. This can be useful when clipping to an irregular
-#' shape leaves little of the outermost color visible.
-#'
-#' The center may be specified using arbitrary grid units, including
-#' `"npc"`, `"mm"`, and `"inches"`, as well as unit expressions. Numeric
-#' values use `default.units`. The center may also lie outside the pattern
-#' bounding box, although some inner bands may then fall entirely outside
-#' the filled shape.
 #'
 #' @export
 #' @family banded fills
@@ -83,7 +77,7 @@
 #'   )
 #' )
 #'
-#' # Example using different weights.
+#' # Example using different aspect ratio, angle, and weights.
 #' grid::grid.newpage()
 #' grid::grid.rect(
 #'   width = 0.9,
@@ -91,7 +85,9 @@
 #'   gp = grid::gpar(
 #'     fill = banded_radial_fill(
 #'       colours = rainbow(6),
-#'       weights = 1:6
+#'       aspect = 2,
+#'       angle = 30,
+#'       weights = 2 ^ (1:6)
 #'     )
 #'   )
 #' )
@@ -100,6 +96,8 @@ banded_radial_fill <- function(
   x = 0.5,
   y = 0.5,
   default.units = "npc",
+  aspect = 1,
+  angle = 0,
   extend = 1,
   weights = NULL,
   group = TRUE
@@ -114,6 +112,25 @@ banded_radial_fill <- function(
 
   if (length(y) != 1L) {
     stop("`y` must have length 1.", call. = FALSE)
+  }
+
+  if (
+    length(aspect) != 1L ||
+    !is.numeric(aspect) ||
+    is.na(aspect) ||
+    !is.finite(aspect) ||
+    aspect <= 0
+  ) {
+    stop("`aspect` must be a positive finite number.", call. = FALSE)
+  }
+
+  if (
+    length(angle) != 1L ||
+    !is.numeric(angle) ||
+    is.na(angle) ||
+    !is.finite(angle)
+  ) {
+    stop("`angle` must be a finite number.", call. = FALSE)
   }
 
   if (
@@ -162,6 +179,8 @@ banded_radial_fill <- function(
     centre_x = x,
     centre_y = y,
     colours = colours,
+    aspect = aspect,
+    angle = angle,
     extend = extend,
     weights = weights,
     cl = "banded_radial_pattern_grob"
@@ -178,7 +197,8 @@ banded_radial_fill <- function(
 #'
 #' @param x A `banded_radial_pattern_grob` object.
 #'
-#' @return The modified grob with its circular bands added as children.
+#' @return The modified grob with its circular or elliptical bands added as
+#'   children.
 #'
 #' @noRd
 #' @exportS3Method grid::makeContent
@@ -190,12 +210,22 @@ makeContent.banded_radial_pattern_grob <- function(x) {
   width <- grid::convertWidth(grid::unit(1, "npc"), "inch", valueOnly = TRUE)
   height <- grid::convertHeight(grid::unit(1, "npc"), "inch", valueOnly = TRUE)
 
-  # Find the physical distance from the center to each corner.
-  corner_x <- c(0, width, width, 0)
-  corner_y <- c(0, 0, height, height)
+  theta <- x$angle * pi / 180
+  cos_theta <- cos(theta)
+  sin_theta <- sin(theta)
 
+  # Express the bounding-box corners relative to the center.
+  corner_x <- c(0, width, width, 0) - centre_x
+  corner_y <- c(0, 0, height, height) - centre_y
+
+  # Rotate the corners into the ellipse's coordinate system.
+  rotated_x <-  cos_theta * corner_x + sin_theta * corner_y
+  rotated_y <- -sin_theta * corner_x + cos_theta * corner_y
+
+  # Scale the horizontal coordinate by the inverse aspect ratio.
+  # The resulting distances determine the required outer radius.
   corner_radii <- sqrt(
-    (corner_x - centre_x)^2 + (corner_y - centre_y)^2
+    (rotated_x / x$aspect)^2 + rotated_y^2
   )
 
   outer_radius <- max(corner_radii)
@@ -222,11 +252,11 @@ makeContent.banded_radial_pattern_grob <- function(x) {
   radii <- cumsum(widths)
   radii[n] <- outer_radius
 
-  # Draw outside-in so that smaller circles expose concentric portions
-  # of the larger circles beneath them.
-  circles <- Map(
-    function(radius, colour) {
-      grid::circleGrob(
+  # Construct each circle or ellipse.
+  make_band <- function(radius, colour) {
+    if (x$aspect == 1) {
+      # Preserve exact circular geometry.
+      return(grid::circleGrob(
         x = x$centre_x,
         y = x$centre_y,
         r = grid::unit(radius, "inches"),
@@ -234,11 +264,36 @@ makeContent.banded_radial_pattern_grob <- function(x) {
           col = NA,
           fill = colour
         )
+      ))
+    }
+
+    # Parametric ellipse, sampled in physical coordinates.
+    t <- seq(0, 2 * pi, length.out = 361L)
+
+    ellipse_x <- x$aspect * radius * cos(t)
+    ellipse_y <- radius * sin(t)
+
+    # Rotate the ellipse counterclockwise.
+    rotated_x <- cos_theta * ellipse_x - sin_theta * ellipse_y
+    rotated_y <- sin_theta * ellipse_x + cos_theta * ellipse_y
+
+    grid::polygonGrob(
+      x = grid::unit(centre_x + rotated_x, "inches"),
+      y = grid::unit(centre_y + rotated_y, "inches"),
+      gp = grid::gpar(
+        col = NA,
+        fill = colour
       )
-    },
+    )
+  }
+
+  # Draw outside-in so smaller bands cover the central portions of the larger
+  # bands beneath them.
+  bands <- Map(
+    make_band,
     radius = rev(radii),
     colour = rev(x$colours)
   )
 
-  grid::setChildren(x, do.call(grid::gList, circles))
+  grid::setChildren(x, do.call(grid::gList, bands))
 }

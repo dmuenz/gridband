@@ -9,6 +9,8 @@ banded_radial_fill(
   x = 0.5,
   y = 0.5,
   default.units = "npc",
+  aspect = 1,
+  angle = 0,
   extend = 1,
   weights = NULL,
   group = TRUE
@@ -18,16 +20,28 @@ banded_radial_fill(
 \item{colours}{A character vector of colors, ordered from the center outward.}
 
 \item{x, y}{Numeric values or \code{\link[grid:unit]{grid::unit()}} objects specifying the center of
-the concentric circles within the pattern bounding box.}
+the concentric bands within the pattern bounding box. The center may lie
+outside the pattern bounding box, although some inner bands may then fall
+entirely outside the filled shape.}
 
 \item{default.units}{A string giving the default units for \code{x} and \code{y} when
 either is supplied as a numeric value. See \code{\link[grid:unit]{grid::unit()}}.}
+
+\item{aspect}{A positive number specifying the ratio of the horizontal to
+vertical semiaxis lengths before rotation. A value of \code{1} produces circles,
+values greater than \code{1} produce horizontally elongated ellipses, and values
+less than \code{1} produce vertically elongated ellipses.}
+
+\item{angle}{A number giving the counterclockwise rotation angle of the
+ellipses, in physical degrees. Relevant only if \code{aspect} is not \code{1}.}
 
 \item{extend}{A positive number controlling the relative width of the
 outermost band. A value of \code{1} gives all bands equal radial widths. Values
 greater than \code{1} make the outermost band wider, with the intervening band
 boundaries redistributed accordingly. For example, \code{extend = 1.5} makes the
-outermost band 1.5 times its equal-width size.}
+outermost band 1.5 times its equal-width size. This can be useful when
+clipping to an irregular shape leaves little of the outermost color
+visible.}
 
 \item{weights}{An optional positive numeric vector specifying the relative
 radial widths of the bands. Must have the same length as \code{colours}. If
@@ -44,31 +58,15 @@ A \code{GridPattern} object suitable for use as the \code{fill} graphical
 parameter in \code{\link[grid:gpar]{grid::gpar()}}.
 }
 \description{
-Creates a grid pattern consisting of concentric circular bands of solid
-colors. The first color forms the innermost circle, and subsequent colors
-form bands extending outward from the specified center.
+Creates a grid pattern consisting of concentric circular or elliptical bands
+of solid colors. The first color forms the innermost band, and subsequent
+colors form bands extending outward from the specified center.
 }
 \details{
 The outer radius is calculated when the pattern is drawn as the distance
 from the specified center to the farthest corner of the pattern bounding
-box. This ensures that the outermost circle covers the complete bounding
+box. This ensures that the outermost band covers the complete bounding
 box and, consequently, the complete grob being filled.
-
-Band widths are measured in physical units, so the bands remain circular
-rather than becoming elliptical when the pattern bounding box is not
-square.
-
-With the default \code{extend = 1}, all bands have equal radial widths. Values
-greater than \code{1} increase the width of the outermost band while preserving
-the radius of the innermost circle and evenly redistributing the
-intervening boundaries. This can be useful when clipping to an irregular
-shape leaves little of the outermost color visible.
-
-The center may be specified using arbitrary grid units, including
-\code{"npc"}, \code{"mm"}, and \code{"inches"}, as well as unit expressions. Numeric
-values use \code{default.units}. The center may also lie outside the pattern
-bounding box, although some inner bands may then fall entirely outside
-the filled shape.
 }
 \examples{
 # Draw a rectangle filled with concentric circles. For rectangles,
@@ -103,7 +101,7 @@ grid::grid.polygon(
   )
 )
 
-# Example using different weights.
+# Example using different aspect ratio, angle, and weights.
 grid::grid.newpage()
 grid::grid.rect(
   width = 0.9,
@@ -111,7 +109,9 @@ grid::grid.rect(
   gp = grid::gpar(
     fill = banded_radial_fill(
       colours = rainbow(6),
-      weights = 1:6
+      aspect = 2,
+      angle = 30,
+      weights = 2 ^ (1:6)
     )
   )
 )
