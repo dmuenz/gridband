@@ -4,7 +4,13 @@
 \alias{banded_linear_fill}
 \title{Create a banded linear pattern fill}
 \usage{
-banded_linear_fill(colours, angle = 30, extend = 1, group = TRUE)
+banded_linear_fill(
+  colours,
+  angle = 30,
+  extend = 1,
+  weights = NULL,
+  group = TRUE
+)
 }
 \arguments{
 \item{colours}{A character vector of colors, in the order in which they
@@ -20,6 +26,12 @@ and last bands. A value of \code{1} gives all bands equal widths. Values greater
 than \code{1} make the first and last bands wider, with the interior bands
 resized accordingly. For example, \code{extend = 1.5} makes each edge band 1.5
 times its equal-width size.}
+
+\item{weights}{An optional positive numeric vector specifying the relative
+widths of the bands. Must have the same length as \code{colours}. If \code{NULL}, the
+bands have equal nominal widths, subject to \code{extend}. When supplied, the
+weights multiply the widths determined by \code{extend}, and the results are
+normalized to span the pattern bounding box.}
 
 \item{group}{A boolean passed to \code{\link[grid:pattern]{grid::pattern()}}. If \code{TRUE}, the pattern is
 relative to the bounding box of all shapes drawn by a grob. If \code{FALSE}, the
@@ -62,6 +74,16 @@ grid::grid.polygon(
   x = c(0.10, 0.55, 0.90, 0.75, 0.25),
   y = c(0.25, 0.10, 0.45, 0.90, 0.80),
   gp = grid::gpar(fill = banded_linear_fill(rainbow(6), extend = 1.3))
+)
+
+# Example using different weights.
+grid::grid.newpage()
+grid::grid.rect(
+  width = 0.9,
+  height = 0.9,
+  gp = grid::gpar(
+    fill = banded_linear_fill(colours = rainbow(6), weights = 1:6)
+  )
 )
 }
 \seealso{

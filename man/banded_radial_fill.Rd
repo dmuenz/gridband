@@ -10,6 +10,7 @@ banded_radial_fill(
   y = 0.5,
   default.units = "npc",
   extend = 1,
+  weights = NULL,
   group = TRUE
 )
 }
@@ -27,6 +28,12 @@ outermost band. A value of \code{1} gives all bands equal radial widths. Values
 greater than \code{1} make the outermost band wider, with the intervening band
 boundaries redistributed accordingly. For example, \code{extend = 1.5} makes the
 outermost band 1.5 times its equal-width size.}
+
+\item{weights}{An optional positive numeric vector specifying the relative
+radial widths of the bands. Must have the same length as \code{colours}. If
+\code{NULL}, the bands have equal nominal radial widths, subject to \code{extend}.
+When supplied, the weights multiply the widths determined by \code{extend}, and
+the results are normalized to the outer radius.}
 
 \item{group}{A boolean passed to \code{\link[grid:pattern]{grid::pattern()}}. If \code{TRUE}, the pattern is
 relative to the bounding box of all shapes drawn by a grob. If \code{FALSE}, the
@@ -75,8 +82,7 @@ grid::grid.rect(
       colours = rainbow(6),
       x = 0.3,
       y = 0.7
-    ),
-    lwd = 2
+    )
   )
 )
 
@@ -93,8 +99,20 @@ grid::grid.polygon(
       x = 0.3,
       y = 0.7,
       extend = 1.75
-    ),
-    lwd = 2
+    )
+  )
+)
+
+# Example using different weights.
+grid::grid.newpage()
+grid::grid.rect(
+  width = 0.9,
+  height = 0.9,
+  gp = grid::gpar(
+    fill = banded_radial_fill(
+      colours = rainbow(6),
+      weights = 1:6
+    )
   )
 )
 }

@@ -15,6 +15,11 @@
 #'   than `1` make the first and last bands wider, with the interior bands
 #'   resized accordingly. For example, `extend = 1.5` makes each edge band 1.5
 #'   times its equal-width size.
+#' @param weights An optional positive numeric vector specifying the relative
+#'   widths of the bands. Must have the same length as `colours`. If `NULL`, the
+#'   bands have equal nominal widths, subject to `extend`. When supplied, the
+#'   weights multiply the widths determined by `extend`, and the results are
+#'   normalized to span the pattern bounding box.
 #' @param group A boolean passed to [grid::pattern()]. If `TRUE`, the pattern is
 #'   relative to the bounding box of all shapes drawn by a grob. If `FALSE`, the
 #'   pattern is relative to each individual shape.
@@ -53,10 +58,21 @@
 #'   y = c(0.25, 0.10, 0.45, 0.90, 0.80),
 #'   gp = grid::gpar(fill = banded_linear_fill(rainbow(6), extend = 1.3))
 #' )
+#'
+#' # Example using different weights.
+#' grid::grid.newpage()
+#' grid::grid.rect(
+#'   width = 0.9,
+#'   height = 0.9,
+#'   gp = grid::gpar(
+#'     fill = banded_linear_fill(colours = rainbow(6), weights = 1:6)
+#'   )
+#' )
 banded_linear_fill <- function(
   colours,
   angle = 30,
   extend = 1,
+  weights = NULL,
   group = TRUE
 ) {
   if (length(colours) < 1L) {
@@ -90,10 +106,29 @@ banded_linear_fill <- function(
     stop("`extend` must be less than `length(colours) / 2`.", call. = FALSE)
   }
 
+  if (is.null(weights)) {
+    weights <- rep(1, n)
+  }
+
+  if (
+    !is.numeric(weights) ||
+    length(weights) != n ||
+    anyNA(weights) ||
+    any(!is.finite(weights)) ||
+    any(weights <= 0)
+  ) {
+    stop(
+      "`weights` must be `NULL` or a positive finite numeric vector with the",
+      " same length as `colours`.",
+      call. = FALSE
+    )
+  }
+
   linear_grob <- grid::gTree(
     colours = colours,
     angle = angle,
     extend = extend,
+    weights = weights,
     cl = "banded_linear_pattern_grob"
   )
 
@@ -142,23 +177,24 @@ makeContent.banded_linear_pattern_grob <- function(x) {
   span <- diff(limits)
   n <- length(x$colours)
 
+  # Calculate the original relative widths, including `extend`.
   if (n <= 2L) {
-    breaks <- seq(limits[1], limits[2], length.out = n + 1L)
+    widths <- rep(1, n)
   } else {
-    nominal_width <- span / n
-    edge_width <- x$extend * nominal_width
-
-    # Divide the remaining space equally among the interior bands.
-    interior_width <- (span - 2 * edge_width) / (n - 2L)
-
     widths <- c(
-      edge_width,
-      rep(interior_width, n - 2L),
-      edge_width
+      x$extend,
+      rep((n - 2 * x$extend) / (n - 2L), n - 2L),
+      x$extend
     )
-
-    breaks <- limits[1] + c(0, cumsum(widths))
   }
+
+  # Apply custom weights and normalize to the projected span.
+  widths <- widths * x$weights
+  widths <- widths / max(widths)
+  widths <- span * widths / sum(widths)
+
+  breaks <- limits[1] + c(0, cumsum(widths))
+  breaks[length(breaks)] <- limits[2]
 
   # Extend each band beyond the bounding box in its tangent direction.
   extent <- sqrt(width^2 + height^2)

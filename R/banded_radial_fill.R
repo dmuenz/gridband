@@ -14,6 +14,11 @@
 #'   greater than `1` make the outermost band wider, with the intervening band
 #'   boundaries redistributed accordingly. For example, `extend = 1.5` makes the
 #'   outermost band 1.5 times its equal-width size.
+#' @param weights An optional positive numeric vector specifying the relative
+#'   radial widths of the bands. Must have the same length as `colours`. If
+#'   `NULL`, the bands have equal nominal radial widths, subject to `extend`.
+#'   When supplied, the weights multiply the widths determined by `extend`, and
+#'   the results are normalized to the outer radius.
 #' @param group A boolean passed to [grid::pattern()]. If `TRUE`, the pattern is
 #'   relative to the bounding box of all shapes drawn by a grob. If `FALSE`, the
 #'   pattern is relative to each individual shape.
@@ -57,8 +62,7 @@
 #'       colours = rainbow(6),
 #'       x = 0.3,
 #'       y = 0.7
-#'     ),
-#'     lwd = 2
+#'     )
 #'   )
 #' )
 #'
@@ -75,8 +79,20 @@
 #'       x = 0.3,
 #'       y = 0.7,
 #'       extend = 1.75
-#'     ),
-#'     lwd = 2
+#'     )
+#'   )
+#' )
+#'
+#' # Example using different weights.
+#' grid::grid.newpage()
+#' grid::grid.rect(
+#'   width = 0.9,
+#'   height = 0.9,
+#'   gp = grid::gpar(
+#'     fill = banded_radial_fill(
+#'       colours = rainbow(6),
+#'       weights = 1:6
+#'     )
 #'   )
 #' )
 banded_radial_fill <- function(
@@ -85,6 +101,7 @@ banded_radial_fill <- function(
   y = 0.5,
   default.units = "npc",
   extend = 1,
+  weights = NULL,
   group = TRUE
 ) {
   if (length(colours) < 1L) {
@@ -115,6 +132,24 @@ banded_radial_fill <- function(
     stop("`extend` must not exceed `length(colours) - 1`.", call. = FALSE)
   }
 
+  if (is.null(weights)) {
+    weights <- rep(1, n)
+  }
+
+  if (
+    !is.numeric(weights) ||
+    length(weights) != n ||
+    anyNA(weights) ||
+    any(!is.finite(weights)) ||
+    any(weights <= 0)
+  ) {
+    stop(
+      "`weights` must be `NULL` or a positive finite numeric vector with the",
+      " same length as `colours`.",
+      call. = FALSE
+    )
+  }
+
   if (!grid::is.unit(x)) {
     x <- grid::unit(x, default.units)
   }
@@ -128,6 +163,7 @@ banded_radial_fill <- function(
     centre_y = y,
     colours = colours,
     extend = extend,
+    weights = weights,
     cl = "banded_radial_pattern_grob"
   )
 
@@ -165,21 +201,26 @@ makeContent.banded_radial_pattern_grob <- function(x) {
   outer_radius <- max(corner_radii)
   n <- length(x$colours)
 
+  # Calculate the original radial widths, including `extend`.
   if (n == 1L) {
-    radii <- outer_radius
+    widths <- 1
+  } else if (n == 2L) {
+    widths <- c(1, x$extend)
   } else {
-    # Give the outermost band `extend` times the nominal width while
-    # preserving the innermost radius and redistributing the boundaries
-    # between the first and last bands.
-    nominal_width <- outer_radius / n
-    outer_band_width <- x$extend * nominal_width
-    outer_band_inner_radius <- outer_radius - outer_band_width
-
-    radii <- c(
-      seq(nominal_width, outer_band_inner_radius, length.out = n - 1L),
-      outer_radius
+    widths <- c(
+      1,
+      rep((n - 1 - x$extend) / (n - 2L), n - 2L),
+      x$extend
     )
   }
+
+  # Apply custom weights and normalize to the outer radius.
+  widths <- widths * x$weights
+  widths <- widths / max(widths)
+  widths <- outer_radius * widths / sum(widths)
+
+  radii <- cumsum(widths)
+  radii[n] <- outer_radius
 
   # Draw outside-in so that smaller circles expose concentric portions
   # of the larger circles beneath them.
