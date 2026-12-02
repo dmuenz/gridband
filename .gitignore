@@ -1,0 +1,12 @@
+.Rhistory
+.Rprofile
+.Rproj.user
+.RData
+.httr-oauth
+.DS_Store
+.quarto
+docs
+covr
+
+/.quarto/
+**/*.quarto_ipynb

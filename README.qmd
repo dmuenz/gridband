@@ -1,0 +1,62 @@
+---
+format:
+  gfm:
+    default-image-extension: ""
+---
+
+<!-- README.md is generated from README.qmd. Please edit that file -->
+
+```{r}
+#| label: setup
+#| include: false
+
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "80%"
+)
+```
+
+# gridband
+
+<!-- badges: start -->
+[![Lifecycle:
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/gridband)](https://CRAN.R-project.org/package=gridband)
+<!-- badges: end -->
+
+The goal of **gridband** is to ...
+
+## Installation
+
+You can install the development version of **gridband** like so:
+
+```r
+# install.packages("pak")
+pak::pak("dmuenz/gridband")
+```
+
+## Example
+
+This is a basic example which shows you how to solve a common problem:
+
+```{r}
+#| label: example
+
+library(gridband)
+## basic example code
+```
+
+What is special about using `README.qmd` instead of just `README.md`? You can
+include R chunks like so:
+
+```{r}
+#| label: cars
+
+summary(cars)
+```
+
+You'll still need to render `README.qmd` regularly, to keep `README.md`
+up-to-date. `devtools::build_readme()` is handy for this.

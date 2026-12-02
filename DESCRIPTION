@@ -1,0 +1,16 @@
+Package: gridband
+Title: Banded Color Fills for Grid Graphics
+Version: 0.0.0.9000
+Authors@R:
+    person("Daniel", "Muenz", , "dmuenz@gmail.com", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-6701-2298"))
+Description: Provides linear and radial banded color fills for arbitrary
+    shapes in R's 'grid' graphics system. Supports customizable colors and
+    angles.
+License: MIT + file LICENSE
+Suggests:
+    testthat (>= 3.0.0)
+Config/roxygen2/version: 8.1.1
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
