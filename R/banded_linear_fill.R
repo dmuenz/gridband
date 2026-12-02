@@ -1,0 +1,188 @@
+#' Create a banded linear pattern fill
+#'
+#' Creates a grid pattern consisting of parallel bands of solid colors. The
+#' bands span the bounding box of the grob to which the pattern is applied and
+#' may be drawn at an arbitrary angle.
+#'
+#' @param colours A character vector of colors, in the order in which they
+#'   should appear across the pattern.
+#' @param angle A number giving the angle, in degrees, of the direction in which
+#'   the colors progress. An angle of `0` produces vertical bands progressing
+#'   from left to right, while an angle of `90` produces horizontal bands
+#'   progressing from bottom to top.
+#' @param extend A positive number controlling the relative widths of the first
+#'   and last bands. A value of `1` gives all bands equal widths. Values greater
+#'   than `1` make the first and last bands wider, with the interior bands
+#'   resized accordingly. For example, `extend = 1.5` makes each edge band 1.5
+#'   times its equal-width size.
+#' @param group A boolean passed to [grid::pattern()]. If `TRUE`, the pattern is
+#'   relative to the bounding box of all shapes drawn by a grob. If `FALSE`, the
+#'   pattern is relative to each individual shape.
+#'
+#' @return A `GridPattern` object suitable for use as the `fill` graphical
+#'   parameter in [grid::gpar()].
+#'
+#' @details
+#' Band widths are defined along the direction in which the colors progress.
+#' With the default `extend = 1`, the complete projected extent of the pattern
+#' bounding box is divided into equal-width bands.
+#'
+#' Values greater than `1` increase the widths of the first and last bands while
+#' decreasing the widths of the intervening bands. This can be useful at oblique
+#' angles, where clipping to an arbitrary shape may otherwise leave little of
+#' the first and last colors visible.
+#'
+#' @export
+#' @family banded fills
+#' @examples
+#' # Draw a rectangle filled with parallel bars. For rectangles, the default
+#' # `extend = 1` usually works well.
+#' grid::grid.newpage()
+#' grid::grid.rect(
+#'   width = 0.9,
+#'   height = 0.9,
+#'   gp = grid::gpar(fill = banded_linear_fill(rainbow(6)))
+#' )
+#'
+#' # Draw an irregular shape filled with parallel bars. For non-rectangles,
+#' # increasing `extend` is usually helpful to make the outermost bars more
+#' # visible. Finding the right value requires trial and error.
+#' grid::grid.newpage()
+#' grid::grid.polygon(
+#'   x = c(0.10, 0.55, 0.90, 0.75, 0.25),
+#'   y = c(0.25, 0.10, 0.45, 0.90, 0.80),
+#'   gp = grid::gpar(fill = banded_linear_fill(rainbow(6), extend = 1.3))
+#' )
+banded_linear_fill <- function(
+  colours,
+  angle = 30,
+  extend = 1,
+  group = TRUE
+) {
+  if (length(colours) < 1L) {
+    stop("`colours` must contain at least one color.", call. = FALSE)
+  }
+
+  if (
+    length(angle) != 1L ||
+    !is.numeric(angle) ||
+    is.na(angle) ||
+    !is.finite(angle)
+  ) {
+    stop("`angle` must be a finite number.", call. = FALSE)
+  }
+
+  if (
+    length(extend) != 1L ||
+    !is.numeric(extend) ||
+    is.na(extend) ||
+    !is.finite(extend) ||
+    extend <= 0
+  ) {
+    stop("`extend` must be a positive finite number.", call. = FALSE)
+  }
+
+  n <- length(colours)
+
+  # With at least three colors, the two edge bands must leave positive
+  # space for the interior bands.
+  if (n > 2L && extend >= n / 2) {
+    stop("`extend` must be less than `length(colours) / 2`.", call. = FALSE)
+  }
+
+  linear_grob <- grid::gTree(
+    colours = colours,
+    angle = angle,
+    extend = extend,
+    cl = "banded_linear_pattern_grob"
+  )
+
+  grid::pattern(
+    grob = linear_grob,
+    extend = "none",
+    group = group
+  )
+}
+
+#' Resolve a banded linear pattern grob
+#'
+#' @param x A `banded_linear_pattern_grob` object.
+#'
+#' @return The modified grob with its linear bands added as children.
+#'
+#' @noRd
+#' @exportS3Method grid::makeContent
+makeContent.banded_linear_pattern_grob <- function(x) {
+  # Resolve the physical dimensions of the pattern bounding box.
+  width <- grid::convertWidth(grid::unit(1, "npc"), "inch", valueOnly = TRUE)
+  height <- grid::convertHeight(grid::unit(1, "npc"), "inch", valueOnly = TRUE)
+
+  theta <- x$angle * pi / 180
+
+  # Physical directions of color progression and band boundaries.
+  normal <- c(cos(theta), sin(theta))
+  tangent <- c(-normal[2], normal[1])
+
+  # Work in physical coordinates centered on the bounding box.
+  center <- c(width / 2, height / 2)
+
+  corners <- rbind(
+    c(0, 0),
+    c(width, 0),
+    c(width, height),
+    c(0, height)
+  )
+
+  # Project the physical corners onto the color direction.
+  projection <- drop(
+    sweep(corners, 2, center) %*% normal
+  )
+
+  limits <- range(projection)
+  span <- diff(limits)
+  n <- length(x$colours)
+
+  if (n <= 2L) {
+    breaks <- seq(limits[1], limits[2], length.out = n + 1L)
+  } else {
+    nominal_width <- span / n
+    edge_width <- x$extend * nominal_width
+
+    # Divide the remaining space equally among the interior bands.
+    interior_width <- (span - 2 * edge_width) / (n - 2L)
+
+    widths <- c(
+      edge_width,
+      rep(interior_width, n - 2L),
+      edge_width
+    )
+
+    breaks <- limits[1] + c(0, cumsum(widths))
+  }
+
+  # Extend each band beyond the bounding box in its tangent direction.
+  extent <- sqrt(width^2 + height^2)
+
+  bands <- lapply(seq_along(x$colours), function(i) {
+    lower <- center + normal * breaks[i]
+    upper <- center + normal * breaks[i + 1L]
+
+    xy <- rbind(
+      lower - extent * tangent,
+      upper - extent * tangent,
+      upper + extent * tangent,
+      lower + extent * tangent
+    )
+
+    grid::polygonGrob(
+      x = grid::unit(xy[, 1], "inches"),
+      y = grid::unit(xy[, 2], "inches"),
+      gp = grid::gpar(
+        col = NA,
+        fill = x$colours[i]
+      )
+    )
+  })
+
+  grid::setChildren(x, do.call(grid::gList, bands))
+}
