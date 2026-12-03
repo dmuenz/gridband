@@ -21,11 +21,16 @@ the colors progress. An angle of \code{0} produces vertical bands progressing
 from left to right, while an angle of \code{90} produces horizontal bands
 progressing from bottom to top.}
 
-\item{extend}{A positive number controlling the relative widths of the first
-and last bands. A value of \code{1} gives all bands equal widths. Values greater
-than \code{1} make the first and last bands wider, with the interior bands
-resized accordingly. For example, \code{extend = 1.5} makes each edge band 1.5
-times its equal-width size.}
+\item{extend}{A positive numeric vector of length one or two controlling the
+relative widths of the first and last bands. A scalar applies to both
+bands; a length-two vector specifies their widths separately. A value of
+\code{1} gives the corresponding edge band its nominal width. Values greater
+than \code{1} make it wider, with the interior bands resized accordingly. The
+sum of the two extension factors must be less than the number of colors
+when there are at least three colors. For example, \code{extend = 1.5} makes the
+edge bands 1.5 times their equal-width size. This can be useful at oblique
+angles, where clipping to an arbitrary shape may otherwise leave little of
+the first and last colors visible.}
 
 \item{weights}{An optional positive numeric vector specifying the relative
 widths of the bands. Must have the same length as \code{colours}. If \code{NULL}, the
@@ -50,11 +55,6 @@ may be drawn at an arbitrary angle.
 Band widths are defined along the direction in which the colors progress.
 With the default \code{extend = 1}, the complete projected extent of the pattern
 bounding box is divided into equal-width bands.
-
-Values greater than \code{1} increase the widths of the first and last bands while
-decreasing the widths of the intervening bands. This can be useful at oblique
-angles, where clipping to an arbitrary shape may otherwise leave little of
-the first and last colors visible.
 }
 \examples{
 # Draw a rectangle filled with parallel bars. For rectangles, the default

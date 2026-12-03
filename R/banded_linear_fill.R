@@ -10,11 +10,16 @@
 #'   the colors progress. An angle of `0` produces vertical bands progressing
 #'   from left to right, while an angle of `90` produces horizontal bands
 #'   progressing from bottom to top.
-#' @param extend A positive number controlling the relative widths of the first
-#'   and last bands. A value of `1` gives all bands equal widths. Values greater
-#'   than `1` make the first and last bands wider, with the interior bands
-#'   resized accordingly. For example, `extend = 1.5` makes each edge band 1.5
-#'   times its equal-width size.
+#' @param extend A positive numeric vector of length one or two controlling the
+#'   relative widths of the first and last bands. A scalar applies to both
+#'   bands; a length-two vector specifies their widths separately. A value of
+#'   `1` gives the corresponding edge band its nominal width. Values greater
+#'   than `1` make it wider, with the interior bands resized accordingly. The
+#'   sum of the two extension factors must be less than the number of colors
+#'   when there are at least three colors. For example, `extend = 1.5` makes the
+#'   edge bands 1.5 times their equal-width size. This can be useful at oblique
+#'   angles, where clipping to an arbitrary shape may otherwise leave little of
+#'   the first and last colors visible.
 #' @param weights An optional positive numeric vector specifying the relative
 #'   widths of the bands. Must have the same length as `colours`. If `NULL`, the
 #'   bands have equal nominal widths, subject to `extend`. When supplied, the
@@ -31,11 +36,6 @@
 #' Band widths are defined along the direction in which the colors progress.
 #' With the default `extend = 1`, the complete projected extent of the pattern
 #' bounding box is divided into equal-width bands.
-#'
-#' Values greater than `1` increase the widths of the first and last bands while
-#' decreasing the widths of the intervening bands. This can be useful at oblique
-#' angles, where clipping to an arbitrary shape may otherwise leave little of
-#' the first and last colors visible.
 #'
 #' @export
 #' @family banded fills
@@ -88,21 +88,29 @@ banded_linear_fill <- function(
   }
 
   if (
-    length(extend) != 1L ||
+    !length(extend) %in% 1:2 ||
     !is.numeric(extend) ||
-    is.na(extend) ||
-    !is.finite(extend) ||
-    extend <= 0
+    any(!is.finite(extend)) ||
+    any(extend <= 0)
   ) {
-    stop("`extend` must be a positive finite number.", call. = FALSE)
+    stop(
+      "`extend` must be a positive finite numeric vector of length 1 or 2.",
+      call. = FALSE
+    )
   }
+
+  extend <- rep(extend, length.out = 2L)
 
   n <- length(colours)
 
   # With at least three colors, the two edge bands must leave positive
   # space for the interior bands.
-  if (n > 2L && extend >= n / 2) {
-    stop("`extend` must be less than `length(colours) / 2`.", call. = FALSE)
+  if (n > 2L && sum(extend) >= n) {
+    stop(
+      "The sum of the two `extend` values (after recycling a scalar) must be",
+      " less than `length(colours)`.",
+      call. = FALSE
+    )
   }
 
   if (is.null(weights)) {
@@ -180,9 +188,9 @@ makeContent.banded_linear_pattern_grob <- function(x) {
     widths <- rep(1, n)
   } else {
     widths <- c(
-      x$extend,
-      rep((n - 2 * x$extend) / (n - 2L), n - 2L),
-      x$extend
+      x$extend[1],
+      rep((n - sum(x$extend)) / (n - 2L), n - 2L),
+      x$extend[2]
     )
   }
 
