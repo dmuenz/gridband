@@ -82,7 +82,6 @@ banded_linear_fill <- function(
   if (
     length(angle) != 1L ||
     !is.numeric(angle) ||
-    is.na(angle) ||
     !is.finite(angle)
   ) {
     stop("`angle` must be a finite number.", call. = FALSE)
@@ -113,7 +112,6 @@ banded_linear_fill <- function(
   if (
     !is.numeric(weights) ||
     length(weights) != n ||
-    anyNA(weights) ||
     any(!is.finite(weights)) ||
     any(weights <= 0)
   ) {
