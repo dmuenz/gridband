@@ -106,13 +106,11 @@ banded_radial_fill <- function(
     stop("`colours` must contain at least one color.", call. = FALSE)
   }
 
-  if (length(x) != 1L) {
-    stop("`x` must have length 1.", call. = FALSE)
-  }
+  check_finite_number_or_unit(x)
+  if (!grid::is.unit(x)) x <- grid::unit(x, default.units)
 
-  if (length(y) != 1L) {
-    stop("`y` must have length 1.", call. = FALSE)
-  }
+  check_finite_number_or_unit(y)
+  if (!grid::is.unit(y)) y <- grid::unit(y, default.units)
 
   if (
     length(aspect) != 1L ||
@@ -161,14 +159,6 @@ banded_radial_fill <- function(
       " same length as `colours`.",
       call. = FALSE
     )
-  }
-
-  if (!grid::is.unit(x)) {
-    x <- grid::unit(x, default.units)
-  }
-
-  if (!grid::is.unit(y)) {
-    y <- grid::unit(y, default.units)
   }
 
   radial_grob <- grid::gTree(
