@@ -59,13 +59,13 @@
 #'   gp = grid::gpar(fill = banded_linear_fill(rainbow(6), extend = 1.3))
 #' )
 #'
-#' # Example using different weights.
+#' # Example using different angle and weights.
 #' grid::grid.newpage()
 #' grid::grid.rect(
 #'   width = 0.9,
 #'   height = 0.9,
 #'   gp = grid::gpar(
-#'     fill = banded_linear_fill(colours = rainbow(6), weights = 1:6)
+#'     fill = banded_linear_fill(colours = rainbow(6), angle = 0, weights = 1:6)
 #'   )
 #' )
 banded_linear_fill <- function(
@@ -167,6 +167,7 @@ makeContent.banded_linear_pattern_grob <- function(x) {
   # Work in physical coordinates centered on the bounding box.
   center <- c(width / 2, height / 2)
 
+  # Bounding-box boundary.
   corners <- rbind(
     c(0, 0),
     c(width, 0),
@@ -205,9 +206,18 @@ makeContent.banded_linear_pattern_grob <- function(x) {
   # Extend each band beyond the bounding box in its tangent direction.
   extent <- sqrt(width^2 + height^2)
 
+  # Determine whether each color is fully opaque.
+  opaque <- grDevices::col2rgb(x$colours, alpha = TRUE)[4, ] == 255
+
   bands <- lapply(seq_along(x$colours), function(i) {
     lower <- center + normal * breaks[i]
     upper <- center + normal * breaks[i + 1L]
+
+    # Extend beneath the next band if that band is opaque. This eliminates
+    # hairline seams between bands, but only works if the outer band is opaque.
+    if (i < n && opaque[i + 1L]) {
+      upper <- upper + normal * 0.5 * widths[i + 1L]
+    }
 
     xy <- rbind(
       lower - extent * tangent,

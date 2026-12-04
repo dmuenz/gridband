@@ -76,13 +76,13 @@ grid::grid.polygon(
   gp = grid::gpar(fill = banded_linear_fill(rainbow(6), extend = 1.3))
 )
 
-# Example using different weights.
+# Example using different angle and weights.
 grid::grid.newpage()
 grid::grid.rect(
   width = 0.9,
   height = 0.9,
   gp = grid::gpar(
-    fill = banded_linear_fill(colours = rainbow(6), weights = 1:6)
+    fill = banded_linear_fill(colours = rainbow(6), angle = 0, weights = 1:6)
   )
 )
 }
