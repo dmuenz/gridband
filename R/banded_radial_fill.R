@@ -144,9 +144,7 @@ banded_radial_fill <- function(
     stop("`extend` must not exceed `length(colours) - 1`.", call. = FALSE)
   }
 
-  if (is.null(weights)) {
-    weights <- rep(1, n)
-  }
+  if (is.null(weights)) weights <- rep(1, n)
 
   if (
     !is.numeric(weights) ||
@@ -162,8 +160,8 @@ banded_radial_fill <- function(
   }
 
   radial_grob <- grid::gTree(
-    centre_x = x,
-    centre_y = y,
+    center_x = x,
+    center_y = y,
     colours = colours,
     aspect = aspect,
     angle = angle,
@@ -189,8 +187,8 @@ banded_radial_fill <- function(
 #' @noRd
 #' @exportS3Method grid::makeContent
 makeContent.banded_radial_pattern_grob <- function(x) {
-  centre_x <- grid::convertX(x$centre_x, "inch", valueOnly = TRUE)
-  centre_y <- grid::convertY(x$centre_y, "inch", valueOnly = TRUE)
+  center_x <- grid::convertX(x$center_x, "inch", valueOnly = TRUE)
+  center_y <- grid::convertY(x$center_y, "inch", valueOnly = TRUE)
 
   # Resolve the physical dimensions of the pattern bounding box.
   width <- grid::convertWidth(grid::unit(1, "npc"), "inch", valueOnly = TRUE)
@@ -201,8 +199,8 @@ makeContent.banded_radial_pattern_grob <- function(x) {
   sin_theta <- sin(theta)
 
   # Express the bounding-box corners relative to the center.
-  corner_x <- c(0, width, width, 0) - centre_x
-  corner_y <- c(0, 0, height, height) - centre_y
+  corner_x <- c(0, width, width, 0) - center_x
+  corner_y <- c(0, 0, height, height) - center_y
 
   # Rotate the corners into the ellipse's coordinate system.
   rotated_x <-  cos_theta * corner_x + sin_theta * corner_y
@@ -238,23 +236,25 @@ makeContent.banded_radial_pattern_grob <- function(x) {
   radii <- cumsum(widths)
   radii[n] <- outer_radius
 
-  # Construct each circle or ellipse.
-  make_band <- function(radius, colour) {
+  # Construct the boundary of a circle or rotated ellipse.
+  make_boundary <- function(radius, outermost = FALSE) {
     if (x$aspect == 1) {
-      # Preserve exact circular geometry.
       return(grid::circleGrob(
-        x = x$centre_x,
-        y = x$centre_y,
-        r = grid::unit(radius, "inches"),
-        gp = grid::gpar(
-          col = NA,
-          fill = colour
-        )
+        x = x$center_x,
+        y = x$center_y,
+        r = grid::unit(radius, "inches")
       ))
     }
 
-    # Parametric ellipse, sampled in physical coordinates.
-    t <- seq(0, 2 * pi, length.out = 361L)
+    # Approximate an ellipse using a polygon in physical coordinates.
+    segments <- 720L
+    t <- seq(0, 2 * pi, length.out = segments + 1L)
+    t <- t[-length(t)]
+
+    # Ensure the outermost polygon covers the complete bounding box.
+    if (outermost) {
+      radius <- radius / cos(pi / segments)
+    }
 
     ellipse_x <- x$aspect * radius * cos(t)
     ellipse_y <- radius * sin(t)
@@ -264,22 +264,37 @@ makeContent.banded_radial_pattern_grob <- function(x) {
     rotated_y <- sin_theta * ellipse_x + cos_theta * ellipse_y
 
     grid::polygonGrob(
-      x = grid::unit(centre_x + rotated_x, "inches"),
-      y = grid::unit(centre_y + rotated_y, "inches"),
-      gp = grid::gpar(
-        col = NA,
-        fill = colour
-      )
+      x = grid::unit(center_x + rotated_x, "inches"),
+      y = grid::unit(center_y + rotated_y, "inches")
     )
   }
 
-  # Draw outside-in so smaller bands cover the central portions of the larger
-  # bands beneath them.
-  bands <- Map(
-    make_band,
-    radius = rev(radii),
-    colour = rev(x$colours)
-  )
+  # Determine whether each color is fully opaque.
+  opaque <- grDevices::col2rgb(x$colours, alpha = TRUE)[4, ] == 255
+
+  # Construct each band as a filled path, with a hole when necessary.
+  bands <- lapply(seq_len(n), function(i) {
+    radius <- radii[i]
+
+    # Extend beneath the next band if that band is opaque. This eliminates
+    # hairline seams between bands, but only works if the outer band is opaque.
+    if (i < n && opaque[i + 1L]) {
+      radius <- radius + 0.5 * (radii[i + 1L] - radii[i])
+    }
+
+    outer <- make_boundary(radius, outermost = i == n)
+
+    if (i == 1L) {
+      # The innermost band is a solid circle or ellipse.
+      path <- outer
+    } else {
+      # Subsequent bands are annuli with genuine holes.
+      inner <- make_boundary(radii[i - 1L])
+      path <- grid::grobTree(outer, inner)
+    }
+
+    grid::fillGrob(path, rule = "evenodd", gp = grid::gpar(fill = x$colours[i]))
+  })
 
   grid::setChildren(x, do.call(grid::gList, bands))
 }
