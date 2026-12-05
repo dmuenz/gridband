@@ -67,7 +67,7 @@ for (fill in fills) {
   grid.newpage()
   grid.roundrect(
     r = unit(0.12, "snpc"),
-    gp = gpar(fill = fill)
+    gp = gpar(fill = fill, col = NA)
   )
 }
 ```
