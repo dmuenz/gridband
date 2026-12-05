@@ -8,6 +8,9 @@ Description: Provides linear and radial banded color fills for arbitrary
     shapes in R's 'grid' graphics system. Supports customizable colors and
     angles.
 License: MIT + file LICENSE
+URL: https://github.com/dmuenz/gridband,
+    https://dmuenz.github.io/gridband/
+BugReports: https://github.com/dmuenz/gridband/issues
 Suggests:
     testthat (>= 3.0.0)
 Config/roxygen2/version: 8.1.1

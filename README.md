@@ -12,8 +12,19 @@
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
-**gridband** provides linear and radial band patterns for R’s **grid**
-graphics.
+**gridband** provides banded linear and radial fill patterns for R’s
+**grid** graphics. Linear bands with `banded_linear_fill()` can tilt
+across a shape; radial bands with `banded_radial_fill()` radiate from a
+chosen center.
+
+- **`banded_linear_fill()`:** supports rotation (`angle`), custom band
+  widths (`weights`), and control over the outer bands (`extend`).
+- **`banded_radial_fill()`:** supports custom centers (`x`, `y`),
+  elliptical shapes (`aspect`), rotation (`angle`), band widths
+  (`weights`), and control over the outer bands (`extend`).
+
+Use these banded fill patterns with grid grobs, in the `fill` parameter
+in `grid::gpar()`, to create beautiful patterns.
 
 ## Installation
 
@@ -26,9 +37,7 @@ pak::pak("dmuenz/gridband")
 
 ## Examples
 
-Here’s a collection of graphic tiles. Linear bands with
-`banded_linear_fill()` can tilt across a shape; radial bands with
-`banded_radial_fill()` radiate from a chosen center.
+Here’s a collection of graphic tiles.
 
 ``` r
 library(grid)
@@ -55,72 +64,160 @@ fills <- list(
 )
 
 for (fill in fills) {
-  grid::grid.newpage()
-  grid::grid.roundrect(
-    width = 0.88,
-    height = 0.82,
-    r = grid::unit(0.12, "snpc"),
-    gp = grid::gpar(fill = fill, col = NA)
+  grid.newpage()
+  grid.roundrect(
+    r = unit(0.12, "snpc"),
+    gp = gpar(fill = fill)
   )
 }
 ```
 
-<div id="fig-gallery-1">
+<table>
 
-<img src="man/figures/README-fig-gallery-1.png" id="fig-gallery-1" />
+<tr>
 
-Figure 1
+<td>
 
-</div>
+<img src="man/figures/README-fig-simple-gallery-1.png" width="200">
+</td>
 
-<div id="fig-gallery-2">
+<td>
 
-<img src="man/figures/README-fig-gallery-2.png" id="fig-gallery-2" />
+<img src="man/figures/README-fig-simple-gallery-2.png" width="200">
+</td>
 
-Figure 2
+<td>
 
-</div>
+<img src="man/figures/README-fig-simple-gallery-3.png" width="200">
+</td>
 
-<div id="fig-gallery-3">
+</tr>
 
-<img src="man/figures/README-fig-gallery-3.png" id="fig-gallery-3" />
+<tr>
 
-Figure 3
+<td>
 
-</div>
+<img src="man/figures/README-fig-simple-gallery-4.png" width="200">
+</td>
 
-<div id="fig-gallery-4">
+<td>
 
-<img src="man/figures/README-fig-gallery-4.png" id="fig-gallery-4" />
+<img src="man/figures/README-fig-simple-gallery-5.png" width="200">
+</td>
 
-Figure 4
+<td>
 
-</div>
+<img src="man/figures/README-fig-simple-gallery-6.png" width="200">
+</td>
 
-<div id="fig-gallery-5">
+</tr>
 
-<img src="man/figures/README-fig-gallery-5.png" id="fig-gallery-5" />
+</table>
 
-Figure 5
+## Even more examples!
 
-</div>
+Each of these examples combines linear and radial fills in a single
+figure.
 
-<div id="fig-gallery-6">
+``` r
+# Interference pattern
+grid.newpage()
 
-<img src="man/figures/README-fig-gallery-6.png" id="fig-gallery-6" />
+grid.roundrect(
+  r = unit(0.12, "snpc"),
+  gp = gpar(
+    fill = banded_linear_fill(
+      colours = c("#14213D", "#4361EE", "#4CC9F0"),
+      angle = 45
+    ),
+    col = NA
+  )
+)
 
-Figure 6
+grid.circle(
+  gp = gpar(
+    fill = banded_radial_fill(
+      colours = c("#FFBE0BA6", "#FB5607A6", "#FF006EA6", "#8338ECA6")
+    ),
+    col = NA
+  )
+)
 
-</div>
 
-Use these banded fill patterns with grid grobs, in the `fill` graphical
-parameter in `grid::gpar()`, to create beautiful patterns.
+# Solar flare
+grid.newpage()
 
-- **`banded_linear_fill()`:** supports rotation (`angle`), custom band
-  widths (`weights`), and control over the outer bands (`extend`).
-- **`banded_radial_fill()`:** supports custom centers (`x`, `y`),
-  elliptical shapes (`aspect`), rotation (`angle`), band widths
-  (`weights`), and control over the outer bands (`extend`).
+grid.roundrect(
+  r = unit(0.12, "snpc"),
+  gp = gpar(
+    fill = banded_radial_fill(
+      colours = c("#FFBE0B", "#FB5607", "#FF006E", "#8338EC"),
+      x = 0.25, y = 0.75
+    ),
+    col = NA
+  )
+)
+
+grid.roundrect(
+  r = unit(0.12, "snpc"),
+  gp = gpar(
+    fill = banded_linear_fill(
+      colours = c("#00F5D466", "#00BBF966", "#9B5DE566"),
+      angle = -35
+    ),
+    col = NA
+  )
+)
+
+
+# Double exposure
+grid.newpage()
+
+grid.roundrect(
+  r = unit(0.12, "snpc"),
+  gp = gpar(
+    fill = banded_linear_fill(
+      colours = c("#F72585", "#B5179E", "#7209B7", "#3A0CA3"),
+      angle = 30
+    ),
+    col = NA
+  )
+)
+
+grid.circle(
+  x = 0.7, y = 0.5,
+  r = 0.5,
+  gp = gpar(
+    fill = banded_radial_fill(
+      colours = c("#FFBE0BB3", "#FB5607B3", "#FF006EB3", "#8338ECB3")
+    ),
+    col = NA
+  )
+)
+```
+
+<table>
+
+<tr>
+
+<td>
+
+<img src="man/figures/README-fig-combo-gallery-1.png" width="200">
+</td>
+
+<td>
+
+<img src="man/figures/README-fig-combo-gallery-2.png" width="200">
+</td>
+
+<td>
+
+<img src="man/figures/README-fig-combo-gallery-3.png" width="200">
+</td>
+
+</tr>
+
+</table>
 
 ## Acknowledgments
 
