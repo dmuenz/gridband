@@ -96,14 +96,22 @@ dev.off()
 
 plotpeek::peek("logo/logo.png", border = "grey")
 
+# make favicons for pkgdown site, but we don't need SVG or manifest files
+pkgdown::build_favicons(overwrite = TRUE)
+fs::file_delete("pkgdown/favicon/favicon.svg")
+fs::file_delete(list.files("pkgdown/favicon", "manifest", full.names = TRUE))
+
+# compress pkgdown favicon PNGs
 tinyimg::tinypng(
-  "logo/logo.png",
-  identity,
+  c(
+    "logo/logo.png",
+    list.files("pkgdown/favicon", "\\.png$", full.names = TRUE)
+  ),
+  output = identity,
   level = 6L,
   alpha = TRUE,
   lossy = 2.3
 )
 
-file.copy(from = "logo/logo.png",
-          to = "man/figures/",
-          overwrite = TRUE)
+# copy logo so README can use it
+fs::file_copy("logo/logo.png", "man/figures/", overwrite = TRUE)
