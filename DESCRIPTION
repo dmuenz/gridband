@@ -11,6 +11,8 @@ License: MIT + file LICENSE
 URL: https://github.com/dmuenz/gridband,
     https://dmuenz.github.io/gridband/
 BugReports: https://github.com/dmuenz/gridband/issues
+Depends:
+    R (>= 4.2.0)
 Suggests:
     testthat (>= 3.0.0)
 Config/roxygen2/version: 8.1.1
