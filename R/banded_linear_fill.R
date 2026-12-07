@@ -79,25 +79,8 @@ banded_linear_fill <- function(
 ) {
   colors <- check_colors(colors, colours, missing(colors), missing(colours))
 
-  if (
-    length(angle) != 1L ||
-    !is.numeric(angle) ||
-    !is.finite(angle)
-  ) {
-    stop("`angle` must be a finite number.", call. = FALSE)
-  }
-
-  if (
-    !length(extend) %in% 1:2 ||
-    !is.numeric(extend) ||
-    any(!is.finite(extend)) ||
-    any(extend <= 0)
-  ) {
-    stop(
-      "`extend` must be a positive finite numeric vector of length 1 or 2.",
-      call. = FALSE
-    )
-  }
+  check_finite_number(angle)
+  check_finite_number(extend, positive = TRUE, length = 1:2)
 
   extend <- rep(extend, length.out = 2L)
 
@@ -113,22 +96,8 @@ banded_linear_fill <- function(
     )
   }
 
-  if (is.null(weights)) {
-    weights <- rep(1, n)
-  }
-
-  if (
-    !is.numeric(weights) ||
-    length(weights) != n ||
-    any(!is.finite(weights)) ||
-    any(weights <= 0)
-  ) {
-    stop(
-      "`weights` must be `NULL` or a positive finite numeric vector with the",
-      " same length as `colors`.",
-      call. = FALSE
-    )
-  }
+  if (is.null(weights)) weights <- rep(1, n)
+  check_finite_number(weights, positive = TRUE, length = n, allow_null = TRUE)
 
   linear_grob <- grid::gTree(
     colors = colors,

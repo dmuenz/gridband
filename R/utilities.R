@@ -27,6 +27,54 @@ check_colors <- function(colors, colours, missing_colors, missing_colours) {
 }
 
 # Validate a parameter that can be either a number or a grid unit.
+check_finite_number <- function(
+  x,
+  positive = FALSE,
+  length = 1, # Must be either 1 number or 2 numbers indicating a range.
+  allow_null = FALSE,
+  arg = deparse1(substitute(x))
+) {
+  if (length(length) == 1) length <- rep(length, 2)
+
+  if (isTRUE(allow_null) && is.null(x)) {
+    return(NULL)
+  }
+
+  if (
+    is.null(x) ||
+    length(x) < length[1] ||
+    length(x) > length[2] ||
+    !is.numeric(x) ||
+    any(!is.finite(x)) ||
+    isTRUE(positive) && any(x <= 0)
+  ) {
+    what <- paste(
+      "a",
+      if (isTRUE(positive)) "positive",
+      "finite",
+      if (all(length == 1)) {
+        "number"
+      } else if (diff(length) == 0) {
+        paste("numeric vector of length", length[1])
+      } else {
+        paste(
+          "numeric vector of length",
+          length[1],
+          if (diff(length) == 1) "or" else "to",
+          length[2]
+        )
+      }
+    )
+
+    if (isTRUE(allow_null)) what <- paste("`NULL` or", what)
+
+    stop("`", arg, "` must be ", what, ".", call. = FALSE)
+  }
+
+  NULL
+}
+
+# Validate a parameter that can be either a number or a grid unit.
 check_finite_number_or_unit <- function(x, arg = deparse1(substitute(x))) {
   if (is_finite_number_or_unit(x)) {
     return(NULL)
