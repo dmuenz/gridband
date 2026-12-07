@@ -1,3 +1,32 @@
+# Validate the colors/colours parameters -- only one can be specified, and it
+# must contain at least one valid color.
+check_colors <- function(colors, colours, missing_colors, missing_colours) {
+  if (missing_colors && missing_colours) {
+    stop(
+      "`colors` (or `colours`) must contain at least one color.",
+      call. = FALSE
+    )
+  }
+  if (!missing_colors && !missing_colours) {
+    stop("Specify only one of `colors` and `colours`.", call. = FALSE)
+  }
+
+  if (missing_colors) colors <- colours
+
+  if (length(colors) == 0L || !is.atomic(colors)) {
+    stop(
+      "`colors` (or `colours`) must contain at least one color.",
+      call. = FALSE
+    )
+  }
+
+  # Call col2rgb() for its side effect of erroring with invalid input.
+  grDevices::col2rgb(colors)
+
+  return(colors)
+}
+
+# Validate a parameter that can be either a number or a grid unit.
 check_finite_number_or_unit <- function(x, arg = deparse1(substitute(x))) {
   if (is_finite_number_or_unit(x)) {
     return(NULL)

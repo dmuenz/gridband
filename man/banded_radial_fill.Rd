@@ -5,7 +5,7 @@
 \title{Create a banded radial pattern fill}
 \usage{
 banded_radial_fill(
-  colours,
+  colors,
   x = 0.5,
   y = 0.5,
   default.units = "npc",
@@ -13,11 +13,13 @@ banded_radial_fill(
   angle = 0,
   extend = 1,
   weights = NULL,
-  group = TRUE
+  group = TRUE,
+  colours
 )
 }
 \arguments{
-\item{colours}{A character vector of colors, ordered from the center outward.}
+\item{colors, colours}{A character vector of colors, ordered from the center
+outward. Use either \code{colors} or \code{colours} but not both.}
 
 \item{x, y}{Numeric values or \code{\link[grid:unit]{grid::unit()}} objects specifying the center of
 the concentric bands within the pattern bounding box. The center may lie
@@ -44,7 +46,7 @@ clipping to an irregular shape leaves little of the outermost color
 visible.}
 
 \item{weights}{An optional positive numeric vector specifying the relative
-radial widths of the bands. Must have the same length as \code{colours}. If
+radial widths of the bands. Must have the same length as \code{colors}. If
 \code{NULL}, the bands have equal nominal radial widths, subject to \code{extend}.
 When supplied, the weights multiply the widths determined by \code{extend}, and
 the results are normalized to the outer radius.}
@@ -63,10 +65,10 @@ of solid colors. The first color forms the innermost band, and subsequent
 colors form bands extending outward from the specified center.
 }
 \details{
-The outer radius is calculated when the pattern is drawn as the distance
-from the specified center to the farthest corner of the pattern bounding
-box. This ensures that the outermost band covers the complete bounding
-box and, consequently, the complete grob being filled.
+The outer radius is calculated when the pattern is drawn as the distance from
+the specified center to the farthest corner of the pattern bounding box. This
+ensures that the outermost band covers the complete bounding box and,
+consequently, the complete grob being filled.
 }
 \examples{
 # Draw a rectangle filled with concentric circles. For rectangles,
@@ -77,7 +79,7 @@ grid::grid.rect(
   height = 0.9,
   gp = grid::gpar(
     fill = banded_radial_fill(
-      colours = rainbow(6),
+      colors = rainbow(6),
       x = 0.3,
       y = 0.7
     )
@@ -93,7 +95,7 @@ grid::grid.polygon(
   y = c(0.25, 0.10, 0.45, 0.90, 0.80),
   gp = grid::gpar(
     fill = banded_radial_fill(
-      colours = rainbow(6),
+      colors = rainbow(6),
       x = 0.3,
       y = 0.7,
       extend = 1.75
@@ -108,7 +110,7 @@ grid::grid.rect(
   height = 0.9,
   gp = grid::gpar(
     fill = banded_radial_fill(
-      colours = rainbow(6),
+      colors = rainbow(6),
       aspect = 2,
       angle = 30,
       weights = 2 ^ (1:6)

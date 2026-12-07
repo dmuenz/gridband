@@ -64,19 +64,19 @@ library(gridband)
 palette <- c("#14213D", "#FCA311", "#E5E5E5", "#E63946", "#2A9D8F")
 
 fills <- list(
-  banded_linear_fill(colours = palette, angle = 35),
-  banded_linear_fill(colours = rev(palette), angle = -45),
+  banded_linear_fill(colors = palette, angle = 35),
+  banded_linear_fill(colors = rev(palette), angle = -45),
   banded_linear_fill(
-    colours = c("#F72585", "#7209B7", "#3A0CA3", "#4CC9F0"),
+    colors = c("#F72585", "#7209B7", "#3A0CA3", "#4CC9F0"),
     angle = 0
   ),
-  banded_radial_fill(colours = palette),
+  banded_radial_fill(colors = palette),
   banded_radial_fill(
-    colours = c("#03045E", "#0077B6", "#00B4D8", "#90E0EF"),
+    colors = c("#03045E", "#0077B6", "#00B4D8", "#90E0EF"),
     aspect = 0.6, angle = 30
   ),
   banded_radial_fill(
-    colours = c("#FFBE0B", "#FB5607", "#FF006E", "#8338EC"),
+    colors = c("#FFBE0B", "#FB5607", "#FF006E", "#8338EC"),
     x = 0.2, y = 0.8
   )
 )
@@ -120,7 +120,7 @@ grid.roundrect(
   r = unit(0.12, "snpc"),
   gp = gpar(
     fill = banded_linear_fill(
-      colours = c("#14213D", "#4361EE", "#4CC9F0"),
+      colors = c("#14213D", "#4361EE", "#4CC9F0"),
       angle = 45
     ),
     col = NA
@@ -130,7 +130,7 @@ grid.roundrect(
 grid.circle(
   gp = gpar(
     fill = banded_radial_fill(
-      colours = c("#FFBE0BA6", "#FB5607A6", "#FF006EA6", "#8338ECA6")
+      colors = c("#FFBE0BA6", "#FB5607A6", "#FF006EA6", "#8338ECA6")
     ),
     col = NA
   )
@@ -144,7 +144,7 @@ grid.roundrect(
   r = unit(0.12, "snpc"),
   gp = gpar(
     fill = banded_radial_fill(
-      colours = c("#FFBE0B", "#FB5607", "#FF006E", "#8338EC"),
+      colors = c("#FFBE0B", "#FB5607", "#FF006E", "#8338EC"),
       x = 0.25, y = 0.75
     ),
     col = NA
@@ -155,7 +155,7 @@ grid.roundrect(
   r = unit(0.12, "snpc"),
   gp = gpar(
     fill = banded_linear_fill(
-      colours = c("#00F5D466", "#00BBF966", "#9B5DE566"),
+      colors = c("#00F5D466", "#00BBF966", "#9B5DE566"),
       angle = -35
     ),
     col = NA
@@ -170,7 +170,7 @@ grid.roundrect(
   r = unit(0.12, "snpc"),
   gp = gpar(
     fill = banded_linear_fill(
-      colours = c("#F72585", "#B5179E", "#7209B7", "#3A0CA3"),
+      colors = c("#F72585", "#B5179E", "#7209B7", "#3A0CA3"),
       angle = 30
     ),
     col = NA
@@ -182,7 +182,7 @@ grid.circle(
   r = 0.5,
   gp = gpar(
     fill = banded_radial_fill(
-      colours = c("#FFBE0BB3", "#FB5607B3", "#FF006EB3", "#8338ECB3")
+      colors = c("#FFBE0BB3", "#FB5607B3", "#FF006EB3", "#8338ECB3")
     ),
     col = NA
   )

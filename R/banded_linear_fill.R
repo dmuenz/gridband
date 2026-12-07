@@ -4,8 +4,9 @@
 #' bands span the bounding box of the grob to which the pattern is applied and
 #' may be drawn at an arbitrary angle.
 #'
-#' @param colours A character vector of colors, in the order in which they
-#'   should appear across the pattern.
+#' @param colors,colours A character vector of colors, in the order in which
+#'   they should appear across the pattern. Use either `colors` or `colours` but
+#'   not both.
 #' @param angle A number giving the angle, in degrees, of the direction in which
 #'   the colors progress. An angle of `0` produces vertical bands progressing
 #'   from left to right, while an angle of `90` produces horizontal bands
@@ -21,7 +22,7 @@
 #'   angles, where clipping to an arbitrary shape may otherwise leave little of
 #'   the first and last colors visible.
 #' @param weights An optional positive numeric vector specifying the relative
-#'   widths of the bands. Must have the same length as `colours`. If `NULL`, the
+#'   widths of the bands. Must have the same length as `colors`. If `NULL`, the
 #'   bands have equal nominal widths, subject to `extend`. When supplied, the
 #'   weights multiply the widths determined by `extend`, and the results are
 #'   normalized to span the pattern bounding box.
@@ -65,19 +66,18 @@
 #'   width = 0.9,
 #'   height = 0.9,
 #'   gp = grid::gpar(
-#'     fill = banded_linear_fill(colours = rainbow(6), angle = 0, weights = 1:6)
+#'     fill = banded_linear_fill(colors = rainbow(6), angle = 0, weights = 1:6)
 #'   )
 #' )
 banded_linear_fill <- function(
-  colours,
+  colors,
   angle = 30,
   extend = 1,
   weights = NULL,
-  group = TRUE
+  group = TRUE,
+  colours
 ) {
-  if (length(colours) < 1L) {
-    stop("`colours` must contain at least one color.", call. = FALSE)
-  }
+  colors <- check_colors(colors, colours, missing(colors), missing(colours))
 
   if (
     length(angle) != 1L ||
@@ -101,14 +101,14 @@ banded_linear_fill <- function(
 
   extend <- rep(extend, length.out = 2L)
 
-  n <- length(colours)
+  n <- length(colors)
 
   # With at least three colors, the two edge bands must leave positive
   # space for the interior bands.
   if (n > 2L && sum(extend) >= n) {
     stop(
       "The sum of the two `extend` values (after recycling a scalar) must be",
-      " less than `length(colours)`.",
+      " less than `length(colors)`.",
       call. = FALSE
     )
   }
@@ -125,13 +125,13 @@ banded_linear_fill <- function(
   ) {
     stop(
       "`weights` must be `NULL` or a positive finite numeric vector with the",
-      " same length as `colours`.",
+      " same length as `colors`.",
       call. = FALSE
     )
   }
 
   linear_grob <- grid::gTree(
-    colours = colours,
+    colors = colors,
     angle = angle,
     extend = extend,
     weights = weights,
@@ -182,7 +182,7 @@ makeContent.banded_linear_pattern_grob <- function(x) {
 
   limits <- range(projection)
   span <- diff(limits)
-  n <- length(x$colours)
+  n <- length(x$colors)
 
   # Calculate the original relative widths, including `extend`.
   if (n <= 2L) {
@@ -207,9 +207,9 @@ makeContent.banded_linear_pattern_grob <- function(x) {
   extent <- sqrt(width^2 + height^2)
 
   # Determine whether each color is fully opaque.
-  opaque <- grDevices::col2rgb(x$colours, alpha = TRUE)[4, ] == 255
+  opaque <- grDevices::col2rgb(x$colors, alpha = TRUE)[4, ] == 255
 
-  bands <- lapply(seq_along(x$colours), function(i) {
+  bands <- lapply(seq_along(x$colors), function(i) {
     lower <- center + normal * breaks[i]
     upper <- center + normal * breaks[i + 1L]
 
@@ -231,7 +231,7 @@ makeContent.banded_linear_pattern_grob <- function(x) {
       y = grid::unit(xy[, 2], "inches"),
       gp = grid::gpar(
         col = NA,
-        fill = x$colours[i]
+        fill = x$colors[i]
       )
     )
   })

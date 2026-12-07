@@ -5,16 +5,18 @@
 \title{Create a banded linear pattern fill}
 \usage{
 banded_linear_fill(
-  colours,
+  colors,
   angle = 30,
   extend = 1,
   weights = NULL,
-  group = TRUE
+  group = TRUE,
+  colours
 )
 }
 \arguments{
-\item{colours}{A character vector of colors, in the order in which they
-should appear across the pattern.}
+\item{colors, colours}{A character vector of colors, in the order in which
+they should appear across the pattern. Use either \code{colors} or \code{colours} but
+not both.}
 
 \item{angle}{A number giving the angle, in degrees, of the direction in which
 the colors progress. An angle of \code{0} produces vertical bands progressing
@@ -33,7 +35,7 @@ angles, where clipping to an arbitrary shape may otherwise leave little of
 the first and last colors visible.}
 
 \item{weights}{An optional positive numeric vector specifying the relative
-widths of the bands. Must have the same length as \code{colours}. If \code{NULL}, the
+widths of the bands. Must have the same length as \code{colors}. If \code{NULL}, the
 bands have equal nominal widths, subject to \code{extend}. When supplied, the
 weights multiply the widths determined by \code{extend}, and the results are
 normalized to span the pattern bounding box.}
@@ -82,7 +84,7 @@ grid::grid.rect(
   width = 0.9,
   height = 0.9,
   gp = grid::gpar(
-    fill = banded_linear_fill(colours = rainbow(6), angle = 0, weights = 1:6)
+    fill = banded_linear_fill(colors = rainbow(6), angle = 0, weights = 1:6)
   )
 )
 }

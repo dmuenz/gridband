@@ -4,7 +4,8 @@
 #' of solid colors. The first color forms the innermost band, and subsequent
 #' colors form bands extending outward from the specified center.
 #'
-#' @param colours A character vector of colors, ordered from the center outward.
+#' @param colors,colours A character vector of colors, ordered from the center
+#'   outward. Use either `colors` or `colours` but not both.
 #' @param x,y Numeric values or [grid::unit()] objects specifying the center of
 #'   the concentric bands within the pattern bounding box. The center may lie
 #'   outside the pattern bounding box, although some inner bands may then fall
@@ -25,7 +26,7 @@
 #'   clipping to an irregular shape leaves little of the outermost color
 #'   visible.
 #' @param weights An optional positive numeric vector specifying the relative
-#'   radial widths of the bands. Must have the same length as `colours`. If
+#'   radial widths of the bands. Must have the same length as `colors`. If
 #'   `NULL`, the bands have equal nominal radial widths, subject to `extend`.
 #'   When supplied, the weights multiply the widths determined by `extend`, and
 #'   the results are normalized to the outer radius.
@@ -37,10 +38,10 @@
 #'   parameter in [grid::gpar()].
 #'
 #' @details
-#' The outer radius is calculated when the pattern is drawn as the distance
-#' from the specified center to the farthest corner of the pattern bounding
-#' box. This ensures that the outermost band covers the complete bounding
-#' box and, consequently, the complete grob being filled.
+#' The outer radius is calculated when the pattern is drawn as the distance from
+#' the specified center to the farthest corner of the pattern bounding box. This
+#' ensures that the outermost band covers the complete bounding box and,
+#' consequently, the complete grob being filled.
 #'
 #' @export
 #' @family banded fills
@@ -53,7 +54,7 @@
 #'   height = 0.9,
 #'   gp = grid::gpar(
 #'     fill = banded_radial_fill(
-#'       colours = rainbow(6),
+#'       colors = rainbow(6),
 #'       x = 0.3,
 #'       y = 0.7
 #'     )
@@ -69,7 +70,7 @@
 #'   y = c(0.25, 0.10, 0.45, 0.90, 0.80),
 #'   gp = grid::gpar(
 #'     fill = banded_radial_fill(
-#'       colours = rainbow(6),
+#'       colors = rainbow(6),
 #'       x = 0.3,
 #'       y = 0.7,
 #'       extend = 1.75
@@ -84,7 +85,7 @@
 #'   height = 0.9,
 #'   gp = grid::gpar(
 #'     fill = banded_radial_fill(
-#'       colours = rainbow(6),
+#'       colors = rainbow(6),
 #'       aspect = 2,
 #'       angle = 30,
 #'       weights = 2 ^ (1:6)
@@ -92,7 +93,7 @@
 #'   )
 #' )
 banded_radial_fill <- function(
-  colours,
+  colors,
   x = 0.5,
   y = 0.5,
   default.units = "npc",
@@ -100,11 +101,10 @@ banded_radial_fill <- function(
   angle = 0,
   extend = 1,
   weights = NULL,
-  group = TRUE
+  group = TRUE,
+  colours
 ) {
-  if (length(colours) < 1L) {
-    stop("`colours` must contain at least one color.", call. = FALSE)
-  }
+  colors <- check_colors(colors, colours, missing(colors), missing(colours))
 
   check_finite_number_or_unit(x)
   if (!grid::is.unit(x)) x <- grid::unit(x, default.units)
@@ -138,10 +138,10 @@ banded_radial_fill <- function(
     stop("`extend` must be a positive finite number.", call. = FALSE)
   }
 
-  n <- length(colours)
+  n <- length(colors)
 
   if (n > 1L && extend > n - 1) {
-    stop("`extend` must not exceed `length(colours) - 1`.", call. = FALSE)
+    stop("`extend` must not exceed `length(colors) - 1`.", call. = FALSE)
   }
 
   if (is.null(weights)) weights <- rep(1, n)
@@ -154,7 +154,7 @@ banded_radial_fill <- function(
   ) {
     stop(
       "`weights` must be `NULL` or a positive finite numeric vector with the",
-      " same length as `colours`.",
+      " same length as `colors`.",
       call. = FALSE
     )
   }
@@ -162,7 +162,7 @@ banded_radial_fill <- function(
   radial_grob <- grid::gTree(
     center_x = x,
     center_y = y,
-    colours = colours,
+    colors = colors,
     aspect = aspect,
     angle = angle,
     extend = extend,
@@ -213,7 +213,7 @@ makeContent.banded_radial_pattern_grob <- function(x) {
   )
 
   outer_radius <- max(corner_radii)
-  n <- length(x$colours)
+  n <- length(x$colors)
 
   # Calculate the original radial widths, including `extend`.
   if (n == 1L) {
@@ -270,7 +270,7 @@ makeContent.banded_radial_pattern_grob <- function(x) {
   }
 
   # Determine whether each color is fully opaque.
-  opaque <- grDevices::col2rgb(x$colours, alpha = TRUE)[4, ] == 255
+  opaque <- grDevices::col2rgb(x$colors, alpha = TRUE)[4, ] == 255
 
   # Construct each band as a filled path, with a hole when necessary.
   bands <- lapply(seq_len(n), function(i) {
@@ -293,7 +293,7 @@ makeContent.banded_radial_pattern_grob <- function(x) {
       path <- grid::grobTree(outer, inner)
     }
 
-    grid::fillGrob(path, rule = "evenodd", gp = grid::gpar(fill = x$colours[i]))
+    grid::fillGrob(path, rule = "evenodd", gp = grid::gpar(fill = x$colors[i]))
   })
 
   grid::setChildren(x, do.call(grid::gList, bands))
