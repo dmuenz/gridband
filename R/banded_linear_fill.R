@@ -77,7 +77,10 @@ banded_linear_fill <- function(
   group = TRUE,
   colours
 ) {
-  colors <- check_colors(colors, colours, missing(colors), missing(colours))
+  colors <- check_colors(
+    colors = if (missing(colors)) NULL else colors,
+    colours = if (missing(colours)) NULL else colours
+  )
 
   check_finite_number(angle)
   check_finite_number(extend, positive = TRUE, length = 1:2)

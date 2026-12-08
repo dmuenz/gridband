@@ -104,7 +104,10 @@ banded_radial_fill <- function(
   group = TRUE,
   colours
 ) {
-  colors <- check_colors(colors, colours, missing(colors), missing(colours))
+  colors <- check_colors(
+    colors = if (missing(colors)) NULL else colors,
+    colours = if (missing(colours)) NULL else colours
+  )
 
   check_finite_number_or_unit(x)
   if (!grid::is.unit(x)) x <- grid::unit(x, default.units)

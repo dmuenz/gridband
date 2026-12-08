@@ -1,17 +1,17 @@
 # Validate the colors/colours parameters -- only one can be specified, and it
 # must contain at least one valid color.
-check_colors <- function(colors, colours, missing_colors, missing_colours) {
-  if (missing_colors && missing_colours) {
+check_colors <- function(colors, colours) {
+  if (is.null(colors) && is.null(colours)) {
     stop(
       "`colors` (or `colours`) must contain at least one color.",
       call. = FALSE
     )
   }
-  if (!missing_colors && !missing_colours) {
+  if (!is.null(colors) && !is.null(colours)) {
     stop("Specify only one of `colors` and `colours`.", call. = FALSE)
   }
 
-  if (missing_colors) colors <- colours
+  if (is.null(colors)) colors <- colours
 
   if (length(colors) == 0L || !is.atomic(colors)) {
     stop(
