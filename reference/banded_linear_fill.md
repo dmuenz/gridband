@@ -8,20 +8,21 @@ and may be drawn at an arbitrary angle.
 
 ``` r
 banded_linear_fill(
-  colours,
+  colors,
   angle = 30,
   extend = 1,
   weights = NULL,
-  group = TRUE
+  group = TRUE,
+  colours
 )
 ```
 
 ## Arguments
 
-- colours:
+- colors, colours:
 
   A character vector of colors, in the order in which they should appear
-  across the pattern.
+  across the pattern. Use either `colors` or `colours` but not both.
 
 - angle:
 
@@ -47,10 +48,10 @@ banded_linear_fill(
 - weights:
 
   An optional positive numeric vector specifying the relative widths of
-  the bands. Must have the same length as `colours`. If `NULL`, the
-  bands have equal nominal widths, subject to `extend`. When supplied,
-  the weights multiply the widths determined by `extend`, and the
-  results are normalized to span the pattern bounding box.
+  the bands. Must have the same length as `colors`. If `NULL`, the bands
+  have equal nominal widths, subject to `extend`. When supplied, the
+  weights multiply the widths determined by `extend`, and the results
+  are normalized to span the pattern bounding box.
 
 - group:
 
@@ -105,7 +106,7 @@ grid::grid.rect(
   width = 0.9,
   height = 0.9,
   gp = grid::gpar(
-    fill = banded_linear_fill(colours = rainbow(6), angle = 0, weights = 1:6)
+    fill = banded_linear_fill(colors = rainbow(6), angle = 0, weights = 1:6)
   )
 )
 ```

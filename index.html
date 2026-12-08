@@ -69,9 +69,9 @@
 <p><strong>gridband</strong> provides banded linear and radial fill patterns for R’s <strong>grid</strong> graphics. Linear bands with <code><a href="reference/banded_linear_fill.html">banded_linear_fill()</a></code> can tilt across a shape; radial bands with <code><a href="reference/banded_radial_fill.html">banded_radial_fill()</a></code> radiate from a chosen center.</p>
 <ul>
 <li>
-<strong><code><a href="reference/banded_linear_fill.html">banded_linear_fill()</a></code>:</strong> supports rotation (<code>angle</code>), custom band widths (<code>weights</code>), and control over the outer bands (<code>extend</code>).</li>
+<code><a href="reference/banded_linear_fill.html">banded_linear_fill()</a></code>: supports rotation (<code>angle</code>), custom band widths (<code>weights</code>), and control over the outer bands (<code>extend</code>).</li>
 <li>
-<strong><code><a href="reference/banded_radial_fill.html">banded_radial_fill()</a></code>:</strong> supports custom centers (<code>x</code>, <code>y</code>), elliptical shapes (<code>aspect</code>), rotation (<code>angle</code>), band widths (<code>weights</code>), and control over the outer bands (<code>extend</code>).</li>
+<code><a href="reference/banded_radial_fill.html">banded_radial_fill()</a></code>: supports custom centers (<code>x</code>, <code>y</code>), circular or polygonal shapes (<code>sides</code>), aspect ratios (<code>aspect</code>), rotation (<code>angle</code>), band widths (<code>weights</code>), and control over the outer bands (<code>extend</code>).</li>
 </ul>
 <p>Use these banded fill patterns with grid grobs, in the <code>fill</code> parameter in <code><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">grid::gpar()</a></code>, to create beautiful patterns.</p>
 <div class="section level2">
@@ -93,20 +93,34 @@
 <span><span class="va">palette</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#14213D"</span>, <span class="st">"#FCA311"</span>, <span class="st">"#E5E5E5"</span>, <span class="st">"#E63946"</span>, <span class="st">"#2A9D8F"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fills</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="reference/banded_linear_fill.html">banded_linear_fill</a></span><span class="op">(</span>colours <span class="op">=</span> <span class="va">palette</span>, angle <span class="op">=</span> <span class="fl">35</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="reference/banded_linear_fill.html">banded_linear_fill</a></span><span class="op">(</span>colours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="va">palette</span><span class="op">)</span>, angle <span class="op">=</span> <span class="op">-</span><span class="fl">45</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="reference/banded_linear_fill.html">banded_linear_fill</a></span><span class="op">(</span>colors <span class="op">=</span> <span class="va">palette</span>, angle <span class="op">=</span> <span class="fl">35</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="reference/banded_linear_fill.html">banded_linear_fill</a></span><span class="op">(</span>colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="va">palette</span><span class="op">)</span>, angle <span class="op">=</span> <span class="op">-</span><span class="fl">45</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="reference/banded_linear_fill.html">banded_linear_fill</a></span><span class="op">(</span></span>
-<span>    colours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#F72585"</span>, <span class="st">"#7209B7"</span>, <span class="st">"#3A0CA3"</span>, <span class="st">"#4CC9F0"</span><span class="op">)</span>,</span>
+<span>    colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#F72585"</span>, <span class="st">"#7209B7"</span>, <span class="st">"#3A0CA3"</span>, <span class="st">"#4CC9F0"</span><span class="op">)</span>,</span>
 <span>    angle <span class="op">=</span> <span class="fl">0</span></span>
 <span>  <span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span>colours <span class="op">=</span> <span class="va">palette</span><span class="op">)</span>,</span>
+<span></span>
+<span>  <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span>colors <span class="op">=</span> <span class="va">palette</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
-<span>    colours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#03045E"</span>, <span class="st">"#0077B6"</span>, <span class="st">"#00B4D8"</span>, <span class="st">"#90E0EF"</span><span class="op">)</span>,</span>
+<span>    colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#03045E"</span>, <span class="st">"#0077B6"</span>, <span class="st">"#00B4D8"</span>, <span class="st">"#90E0EF"</span><span class="op">)</span>,</span>
 <span>    aspect <span class="op">=</span> <span class="fl">0.6</span>, angle <span class="op">=</span> <span class="fl">30</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
-<span>    colours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#FFBE0B"</span>, <span class="st">"#FB5607"</span>, <span class="st">"#FF006E"</span>, <span class="st">"#8338EC"</span><span class="op">)</span>,</span>
+<span>    colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#FFBE0B"</span>, <span class="st">"#FB5607"</span>, <span class="st">"#FF006E"</span>, <span class="st">"#8338EC"</span><span class="op">)</span>,</span>
 <span>    x <span class="op">=</span> <span class="fl">0.2</span>, y <span class="op">=</span> <span class="fl">0.8</span></span>
+<span>  <span class="op">)</span>,</span>
+<span></span>
+<span>  <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
+<span>    colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#FF006E"</span>, <span class="st">"#FB5607"</span>, <span class="st">"#FFBE0B"</span>, <span class="st">"#3A86FF"</span><span class="op">)</span>,</span>
+<span>    sides <span class="op">=</span> <span class="fl">3</span>, angle <span class="op">=</span> <span class="fl">90</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
+<span>    colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0B132B"</span>, <span class="st">"#1C2541"</span>, <span class="st">"#3A506B"</span>, <span class="st">"#5BC0BE"</span>, <span class="st">"#6FFFE9"</span><span class="op">)</span>,</span>
+<span>    sides <span class="op">=</span> <span class="fl">5</span>, angle <span class="op">=</span> <span class="fl">18</span></span>
+<span>  <span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
+<span>    colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#2D00F7"</span>, <span class="st">"#6A00F4"</span>, <span class="st">"#8900F2"</span>, <span class="st">"#BC00DD"</span>, <span class="st">"#F20089"</span><span class="op">)</span>,</span>
+<span>    sides <span class="op">=</span> <span class="fl">6</span>, angle <span class="op">=</span> <span class="fl">30</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -140,6 +154,17 @@
 <img src="reference/figures/README-fig-simple-gallery-6.png" width="200">
 </td>
 </tr>
+<tr>
+<td>
+<img src="reference/figures/README-fig-simple-gallery-7.png" width="200">
+</td>
+<td>
+<img src="reference/figures/README-fig-simple-gallery-8.png" width="200">
+</td>
+<td>
+<img src="reference/figures/README-fig-simple-gallery-9.png" width="200">
+</td>
+</tr>
 </table>
 </div>
 <div class="section level2">
@@ -147,64 +172,14 @@
 </h2>
 <p>Each of these examples combines linear and radial fills in a single figure.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Interference pattern</span></span>
+<code class="sourceCode R"><span><span class="co"># Double exposure</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/grid/grid.roundrect.html" class="external-link">grid.roundrect</a></span><span class="op">(</span></span>
 <span>  r <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">0.12</span>, <span class="st">"snpc"</span><span class="op">)</span>,</span>
 <span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span></span>
 <span>    fill <span class="op">=</span> <span class="fu"><a href="reference/banded_linear_fill.html">banded_linear_fill</a></span><span class="op">(</span></span>
-<span>      colours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#14213D"</span>, <span class="st">"#4361EE"</span>, <span class="st">"#4CC9F0"</span><span class="op">)</span>,</span>
-<span>      angle <span class="op">=</span> <span class="fl">45</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    col <span class="op">=</span> <span class="cn">NA</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.circle.html" class="external-link">grid.circle</a></span><span class="op">(</span></span>
-<span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span></span>
-<span>    fill <span class="op">=</span> <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
-<span>      colours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#FFBE0BA6"</span>, <span class="st">"#FB5607A6"</span>, <span class="st">"#FF006EA6"</span>, <span class="st">"#8338ECA6"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    col <span class="op">=</span> <span class="cn">NA</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span></span>
-<span><span class="co"># Solar flare</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage</a></span><span class="op">(</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.roundrect.html" class="external-link">grid.roundrect</a></span><span class="op">(</span></span>
-<span>  r <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">0.12</span>, <span class="st">"snpc"</span><span class="op">)</span>,</span>
-<span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span></span>
-<span>    fill <span class="op">=</span> <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
-<span>      colours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#FFBE0B"</span>, <span class="st">"#FB5607"</span>, <span class="st">"#FF006E"</span>, <span class="st">"#8338EC"</span><span class="op">)</span>,</span>
-<span>      x <span class="op">=</span> <span class="fl">0.25</span>, y <span class="op">=</span> <span class="fl">0.75</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    col <span class="op">=</span> <span class="cn">NA</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.roundrect.html" class="external-link">grid.roundrect</a></span><span class="op">(</span></span>
-<span>  r <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">0.12</span>, <span class="st">"snpc"</span><span class="op">)</span>,</span>
-<span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span></span>
-<span>    fill <span class="op">=</span> <span class="fu"><a href="reference/banded_linear_fill.html">banded_linear_fill</a></span><span class="op">(</span></span>
-<span>      colours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#00F5D466"</span>, <span class="st">"#00BBF966"</span>, <span class="st">"#9B5DE566"</span><span class="op">)</span>,</span>
-<span>      angle <span class="op">=</span> <span class="op">-</span><span class="fl">35</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    col <span class="op">=</span> <span class="cn">NA</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span></span>
-<span><span class="co"># Double exposure</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage</a></span><span class="op">(</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.roundrect.html" class="external-link">grid.roundrect</a></span><span class="op">(</span></span>
-<span>  r <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">0.12</span>, <span class="st">"snpc"</span><span class="op">)</span>,</span>
-<span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span></span>
-<span>    fill <span class="op">=</span> <span class="fu"><a href="reference/banded_linear_fill.html">banded_linear_fill</a></span><span class="op">(</span></span>
-<span>      colours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#F72585"</span>, <span class="st">"#B5179E"</span>, <span class="st">"#7209B7"</span>, <span class="st">"#3A0CA3"</span><span class="op">)</span>,</span>
+<span>      colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#F72585"</span>, <span class="st">"#B5179E"</span>, <span class="st">"#7209B7"</span>, <span class="st">"#3A0CA3"</span><span class="op">)</span>,</span>
 <span>      angle <span class="op">=</span> <span class="fl">30</span></span>
 <span>    <span class="op">)</span>,</span>
 <span>    col <span class="op">=</span> <span class="cn">NA</span></span>
@@ -216,7 +191,73 @@
 <span>  r <span class="op">=</span> <span class="fl">0.5</span>,</span>
 <span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span></span>
 <span>    fill <span class="op">=</span> <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
-<span>      colours <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#FFBE0BB3"</span>, <span class="st">"#FB5607B3"</span>, <span class="st">"#FF006EB3"</span>, <span class="st">"#8338ECB3"</span><span class="op">)</span></span>
+<span>      colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#FFBE0BB3"</span>, <span class="st">"#FB5607B3"</span>, <span class="st">"#FF006EB3"</span>, <span class="st">"#8338ECB3"</span><span class="op">)</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    col <span class="op">=</span> <span class="cn">NA</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Prism</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.roundrect.html" class="external-link">grid.roundrect</a></span><span class="op">(</span></span>
+<span>  r <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">0.12</span>, <span class="st">"snpc"</span><span class="op">)</span>,</span>
+<span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span></span>
+<span>    fill <span class="op">=</span> <span class="fu"><a href="reference/banded_linear_fill.html">banded_linear_fill</a></span><span class="op">(</span></span>
+<span>      colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#03045E"</span>, <span class="st">"#0077B6"</span>, <span class="st">"#00B4D8"</span>, <span class="st">"#90E0EF"</span><span class="op">)</span>,</span>
+<span>      angle <span class="op">=</span> <span class="fl">45</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    col <span class="op">=</span> <span class="cn">NA</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.circle.html" class="external-link">grid.circle</a></span><span class="op">(</span></span>
+<span>  r <span class="op">=</span> <span class="fl">0.48</span>,</span>
+<span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span></span>
+<span>    fill <span class="op">=</span> <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
+<span>      colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#FFBE0BB3"</span>, <span class="st">"#FB5607B3"</span>, <span class="st">"#FF006EB3"</span>, <span class="st">"#8338ECB3"</span><span class="op">)</span>,</span>
+<span>      sides <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>      angle <span class="op">=</span> <span class="fl">90</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    col <span class="op">=</span> <span class="cn">NA</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Kaleidoscope</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.roundrect.html" class="external-link">grid.roundrect</a></span><span class="op">(</span></span>
+<span>  r <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">0.12</span>, <span class="st">"snpc"</span><span class="op">)</span>,</span>
+<span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span></span>
+<span>    fill <span class="op">=</span> <span class="fu"><a href="reference/banded_linear_fill.html">banded_linear_fill</a></span><span class="op">(</span></span>
+<span>      colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#240046"</span>, <span class="st">"#5A189A"</span>, <span class="st">"#9D4EDD"</span>, <span class="st">"#E0AAFF"</span><span class="op">)</span>,</span>
+<span>      angle <span class="op">=</span> <span class="fl">60</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    col <span class="op">=</span> <span class="cn">NA</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.circle.html" class="external-link">grid.circle</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="fl">0.4</span>, y <span class="op">=</span> <span class="fl">0.55</span>,</span>
+<span>  r <span class="op">=</span> <span class="fl">0.48</span>,</span>
+<span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span></span>
+<span>    fill <span class="op">=</span> <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
+<span>      colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#FFBE0B99"</span>, <span class="st">"#FB560799"</span>, <span class="st">"#FF006E99"</span><span class="op">)</span>,</span>
+<span>      sides <span class="op">=</span> <span class="fl">6</span>,</span>
+<span>      angle <span class="op">=</span> <span class="fl">30</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    col <span class="op">=</span> <span class="cn">NA</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/grid/grid.circle.html" class="external-link">grid.circle</a></span><span class="op">(</span></span>
+<span>  x <span class="op">=</span> <span class="fl">0.65</span>, y <span class="op">=</span> <span class="fl">0.4</span>,</span>
+<span>  r <span class="op">=</span> <span class="fl">0.38</span>,</span>
+<span>  gp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">gpar</a></span><span class="op">(</span></span>
+<span>    fill <span class="op">=</span> <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
+<span>      colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#00F5D499"</span>, <span class="st">"#00BBF999"</span>, <span class="st">"#F15BB599"</span><span class="op">)</span>,</span>
+<span>      sides <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>      angle <span class="op">=</span> <span class="op">-</span><span class="fl">20</span></span>
 <span>    <span class="op">)</span>,</span>
 <span>    col <span class="op">=</span> <span class="cn">NA</span></span>
 <span>  <span class="op">)</span></span>

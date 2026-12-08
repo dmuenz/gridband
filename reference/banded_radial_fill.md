@@ -1,31 +1,34 @@
-# Create a banded radial pattern fill
+# Create a banded concentric pattern fill
 
-Creates a grid pattern consisting of concentric circular or elliptical
-bands of solid colors. The first color forms the innermost band, and
-subsequent colors form bands extending outward from the specified
-center.
+Creates a grid pattern consisting of concentric bands of solid colors.
+By default, the bands are circular. Use `sides` to produce regular
+polygonal bands, `aspect` to stretch, and `angle` to rotate. The bands
+span the bounding box of the grob to which the pattern is applied.
 
 ## Usage
 
 ``` r
 banded_radial_fill(
-  colours,
+  colors,
   x = 0.5,
   y = 0.5,
   default.units = "npc",
+  sides = NULL,
   aspect = 1,
   angle = 0,
   extend = 1,
   weights = NULL,
-  group = TRUE
+  group = TRUE,
+  colours
 )
 ```
 
 ## Arguments
 
-- colours:
+- colors, colours:
 
-  A character vector of colors, ordered from the center outward.
+  A character vector of colors, ordered from the center outward. Use
+  either `colors` or `colours` but not both.
 
 - x, y:
 
@@ -41,17 +44,24 @@ banded_radial_fill(
   supplied as a numeric value. See
   [`grid::unit()`](https://rdrr.io/r/grid/unit.html).
 
+- sides:
+
+  An optional integer specifying the number of sides of the concentric
+  polygons. Must be at least 3. If `NULL` (the default), the bands are
+  circular or elliptical.
+
 - aspect:
 
-  A positive number specifying the ratio of the horizontal to vertical
-  semiaxis lengths before rotation. A value of `1` produces circles,
-  values greater than `1` produce horizontally elongated ellipses, and
-  values less than `1` produce vertically elongated ellipses.
+  A positive number specifying the horizontal-to-vertical scaling ratio
+  before rotation. A value of `1` produces circles/squares/regular
+  polygons, while other values produce elongated shapes like ellipses,
+  rectangles, etc. Values greater than `1` stretch the shapes
+  horizontally, while values less than `1` stretch vertically.
 
 - angle:
 
-  A number giving the counterclockwise rotation angle of the ellipses,
-  in physical degrees. Relevant only if `aspect` is not `1`.
+  A number giving the counterclockwise rotation angle of the bands, in
+  physical degrees.
 
 - extend:
 
@@ -65,11 +75,11 @@ banded_radial_fill(
 
 - weights:
 
-  An optional positive numeric vector specifying the relative radial
-  widths of the bands. Must have the same length as `colours`. If
-  `NULL`, the bands have equal nominal radial widths, subject to
-  `extend`. When supplied, the weights multiply the widths determined by
-  `extend`, and the results are normalized to the outer radius.
+  An optional positive numeric vector specifying the relative widths of
+  the bands. Must have the same length as `colors`. If `NULL`, the bands
+  have equal nominal widths, subject to `extend`. When supplied, the
+  weights multiply the widths determined by `extend`, and the results
+  are normalized to the outermost band.
 
 - group:
 
@@ -85,10 +95,10 @@ parameter in [`grid::gpar()`](https://rdrr.io/r/grid/gpar.html).
 
 ## Details
 
-The outer radius is calculated when the pattern is drawn as the distance
-from the specified center to the farthest corner of the pattern bounding
-box. This ensures that the outermost band covers the complete bounding
-box and, consequently, the complete grob being filled.
+For polygonal fills, odd-sided polygons have a vertex at the top, while
+even-sided polygons have a horizontal top edge before rotation. All
+bands are geometrically similar, sharing the same aspect ratio and
+rotation.
 
 ## See also
 
@@ -106,7 +116,7 @@ grid::grid.rect(
   height = 0.9,
   gp = grid::gpar(
     fill = banded_radial_fill(
-      colours = rainbow(6),
+      colors = rainbow(6),
       x = 0.3,
       y = 0.7
     )
@@ -123,7 +133,7 @@ grid::grid.polygon(
   y = c(0.25, 0.10, 0.45, 0.90, 0.80),
   gp = grid::gpar(
     fill = banded_radial_fill(
-      colours = rainbow(6),
+      colors = rainbow(6),
       x = 0.3,
       y = 0.7,
       extend = 1.75
@@ -132,14 +142,32 @@ grid::grid.polygon(
 )
 
 
-# Example using different aspect ratio, angle, and weights.
+# Concentric ellipses by changing the aspect ratio. Also change the angle and
+# weights.
 grid::grid.newpage()
 grid::grid.rect(
   width = 0.9,
   height = 0.9,
   gp = grid::gpar(
     fill = banded_radial_fill(
-      colours = rainbow(6),
+      colors = rainbow(6),
+      aspect = 2,
+      angle = 30,
+      weights = 2 ^ (1:6)
+    )
+  )
+)
+
+
+# Same example as above but with triangles.
+grid::grid.newpage()
+grid::grid.rect(
+  width = 0.9,
+  height = 0.9,
+  gp = grid::gpar(
+    fill = banded_radial_fill(
+      colors = rainbow(6),
+      sides = 3,
       aspect = 2,
       angle = 30,
       weights = 2 ^ (1:6)
