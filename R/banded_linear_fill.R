@@ -102,7 +102,7 @@ banded_linear_fill <- function(
   if (is.null(weights)) weights <- rep(1, n)
   check_finite_number(weights, min_ex = 0, length = n, allow_null = TRUE)
 
-  linear_grob <- grid::gTree(
+  grob <- grid::gTree(
     colors = colors,
     angle = angle,
     extend = extend,
@@ -110,18 +110,14 @@ banded_linear_fill <- function(
     cl = "banded_linear_pattern_grob"
   )
 
-  grid::pattern(
-    grob = linear_grob,
-    extend = "none",
-    group = group
-  )
+  grid::pattern(grob, extend = "none", group = group)
 }
 
 #' Resolve a banded linear pattern grob
 #'
 #' @param x A `banded_linear_pattern_grob` object.
 #'
-#' @return The modified grob with its linear bands added as children.
+#' @return The modified grob with its bands added as children.
 #'
 #' @noRd
 #' @exportS3Method grid::makeContent
@@ -169,7 +165,6 @@ makeContent.banded_linear_pattern_grob <- function(x) {
 
   # Apply custom weights and normalize to the projected span.
   widths <- widths * x$weights
-  widths <- widths / max(widths)
   widths <- span * widths / sum(widths)
 
   breaks <- limits[1] + c(0, cumsum(widths))

@@ -2,13 +2,14 @@
 % Please edit documentation in R/banded_radial_fill.R
 \name{banded_radial_fill}
 \alias{banded_radial_fill}
-\title{Create a banded radial pattern fill}
+\title{Create a banded concentric pattern fill}
 \usage{
 banded_radial_fill(
   colors,
   x = 0.5,
   y = 0.5,
   default.units = "npc",
+  sides = NULL,
   aspect = 1,
   angle = 0,
   extend = 1,
@@ -29,13 +30,18 @@ entirely outside the filled shape.}
 \item{default.units}{A string giving the default units for \code{x} and \code{y} when
 either is supplied as a numeric value. See \code{\link[grid:unit]{grid::unit()}}.}
 
-\item{aspect}{A positive number specifying the ratio of the horizontal to
-vertical semiaxis lengths before rotation. A value of \code{1} produces circles,
-values greater than \code{1} produce horizontally elongated ellipses, and values
-less than \code{1} produce vertically elongated ellipses.}
+\item{sides}{An optional integer specifying the number of sides of the
+concentric polygons. Must be at least 3. If \code{NULL} (the default), the bands
+are circular or elliptical.}
+
+\item{aspect}{A positive number specifying the horizontal-to-vertical scaling
+ratio before rotation. A value of \code{1} produces circles/squares/regular
+polygons, while other values produce elongated shapes like ellipses,
+rectangles, etc. Values greater than \code{1} stretch the shapes horizontally,
+while values less than \code{1} stretch vertically.}
 
 \item{angle}{A number giving the counterclockwise rotation angle of the
-ellipses, in physical degrees. Relevant only if \code{aspect} is not \code{1}.}
+bands, in physical degrees.}
 
 \item{extend}{A positive number controlling the relative width of the
 outermost band. A value of \code{1} gives all bands equal radial widths. Values
@@ -46,10 +52,10 @@ clipping to an irregular shape leaves little of the outermost color
 visible.}
 
 \item{weights}{An optional positive numeric vector specifying the relative
-radial widths of the bands. Must have the same length as \code{colors}. If
-\code{NULL}, the bands have equal nominal radial widths, subject to \code{extend}.
-When supplied, the weights multiply the widths determined by \code{extend}, and
-the results are normalized to the outer radius.}
+widths of the bands. Must have the same length as \code{colors}. If \code{NULL}, the
+bands have equal nominal widths, subject to \code{extend}. When supplied, the
+weights multiply the widths determined by \code{extend}, and the results are
+normalized to the outermost band.}
 
 \item{group}{A boolean passed to \code{\link[grid:pattern]{grid::pattern()}}. If \code{TRUE}, the pattern is
 relative to the bounding box of all shapes drawn by a grob. If \code{FALSE}, the
@@ -60,15 +66,15 @@ A \code{GridPattern} object suitable for use as the \code{fill} graphical
 parameter in \code{\link[grid:gpar]{grid::gpar()}}.
 }
 \description{
-Creates a grid pattern consisting of concentric circular or elliptical bands
-of solid colors. The first color forms the innermost band, and subsequent
-colors form bands extending outward from the specified center.
+Creates a grid pattern consisting of concentric bands of solid colors. By
+default, the bands are circular. Use \code{sides} to produce regular polygonal
+bands, \code{aspect} to stretch, and \code{angle} to rotate. The bands span the
+bounding box of the grob to which the pattern is applied.
 }
 \details{
-The outer radius is calculated when the pattern is drawn as the distance from
-the specified center to the farthest corner of the pattern bounding box. This
-ensures that the outermost band covers the complete bounding box and,
-consequently, the complete grob being filled.
+For polygonal fills, odd-sided polygons have a vertex at the top, while
+even-sided polygons have a horizontal top edge before rotation. All bands are
+geometrically similar, sharing the same aspect ratio and rotation.
 }
 \examples{
 # Draw a rectangle filled with concentric circles. For rectangles,
@@ -103,7 +109,8 @@ grid::grid.polygon(
   )
 )
 
-# Example using different aspect ratio, angle, and weights.
+# Concentric ellipses by changing the aspect ratio. Also change the angle and
+# weights.
 grid::grid.newpage()
 grid::grid.rect(
   width = 0.9,
@@ -111,6 +118,22 @@ grid::grid.rect(
   gp = grid::gpar(
     fill = banded_radial_fill(
       colors = rainbow(6),
+      aspect = 2,
+      angle = 30,
+      weights = 2 ^ (1:6)
+    )
+  )
+)
+
+# Same example as above but with triangles.
+grid::grid.newpage()
+grid::grid.rect(
+  width = 0.9,
+  height = 0.9,
+  gp = grid::gpar(
+    fill = banded_radial_fill(
+      colors = rainbow(6),
+      sides = 3,
       aspect = 2,
       angle = 30,
       weights = 2 ^ (1:6)
