@@ -17,12 +17,11 @@ experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](h
 across a shape; radial bands with `banded_radial_fill()` radiate from a
 chosen center.
 
-- `banded_linear_fill()`: supports rotation (`angle`), custom band
-  widths (`weights`), and control over the outer bands (`extend`).
-- `banded_radial_fill()`: supports custom centers (`x`, `y`), circular
-  or polygonal shapes (`sides`), aspect ratios (`aspect`), rotation
-  (`angle`), band widths (`weights`), and control over the outer bands
-  (`extend`).
+- `banded_linear_fill()`: supports rotation (`angle`) and custom band
+  widths (`weights` and `extend`).
+- `banded_radial_fill()`: supports circular or polygonal shapes
+  (`sides`), aspect ratios (`aspect`), center location (`x`, `y`),
+  rotation (`angle`), and band widths (`weights` and `extend`).
 
 Use these banded fill patterns with grid grobs, in the `fill` parameter
 in `grid::gpar()`, to create beautiful patterns.
@@ -66,7 +65,7 @@ fills <- list(
 
   banded_radial_fill(
     colors = c("#FF006E", "#FB5607", "#FFBE0B", "#3A86FF"),
-    sides = 3, angle = 90
+    sides = 3, angle = 90, extend = 0.9
   ),
   banded_radial_fill(
     colors = c("#0B132B", "#1C2541", "#3A506B", "#5BC0BE", "#6FFFE9"),
