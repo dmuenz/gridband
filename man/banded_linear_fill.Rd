@@ -23,22 +23,15 @@ the colors progress. An angle of \code{0} produces vertical bands progressing
 from left to right, while an angle of \code{90} produces horizontal bands
 progressing from bottom to top.}
 
-\item{extend}{A positive numeric vector of length one or two controlling the
-relative widths of the first and last bands. A scalar applies to both
-bands; a length-two vector specifies their widths separately. A value of
-\code{1} gives the corresponding edge band its nominal width. Values greater
-than \code{1} make it wider, with the interior bands resized accordingly. The
-sum of the two extension factors must be less than the number of colors
-when there are at least three colors. For example, \code{extend = 1.5} makes the
-edge bands 1.5 times their equal-width size. This can be useful at oblique
-angles, where clipping to an arbitrary shape may otherwise leave little of
-the first and last colors visible.}
+\item{extend}{A positive numeric multiplier applied to the weights of the
+two outermost bands. A length-2 vector can be used to control each end
+separately. Values greater than \code{1} increase the relative band widths,
+while values less than \code{1} decrease them. This can be useful when clipping
+to an irregular shape leaves too little of the outermost colors visible.}
 
-\item{weights}{An optional positive numeric vector specifying the relative
-widths of the bands. Must have the same length as \code{colors}. If \code{NULL}, the
-bands have equal nominal widths, subject to \code{extend}. When supplied, the
-weights multiply the widths determined by \code{extend}, and the results are
-normalized to span the pattern bounding box.}
+\item{weights}{An optional positive numeric vector, the same length as
+\code{colors}, specifying the relative widths of the bands. If \code{NULL}, the
+weights are equal. The two outermost weights are multiplied by \code{extend}.}
 
 \item{group}{A boolean passed to \code{\link[grid:pattern]{grid::pattern()}}. If \code{TRUE}, the pattern is
 relative to the bounding box of all shapes drawn by a grob. If \code{FALSE}, the
@@ -54,9 +47,9 @@ bands span the bounding box of the grob to which the pattern is applied and
 may be drawn at an arbitrary angle.
 }
 \details{
-Band widths are defined along the direction in which the colors progress.
-With the default \code{extend = 1}, the complete projected extent of the pattern
-bounding box is divided into equal-width bands.
+Band widths are defined along the direction in which the colors progress. By
+default, the complete projected extent of the pattern bounding box is divided
+into equal-width bands.
 }
 \examples{
 # Draw a rectangle filled with parallel bars. For rectangles, the default

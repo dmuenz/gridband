@@ -11,21 +11,14 @@
 #'   the colors progress. An angle of `0` produces vertical bands progressing
 #'   from left to right, while an angle of `90` produces horizontal bands
 #'   progressing from bottom to top.
-#' @param extend A positive numeric vector of length one or two controlling the
-#'   relative widths of the first and last bands. A scalar applies to both
-#'   bands; a length-two vector specifies their widths separately. A value of
-#'   `1` gives the corresponding edge band its nominal width. Values greater
-#'   than `1` make it wider, with the interior bands resized accordingly. The
-#'   sum of the two extension factors must be less than the number of colors
-#'   when there are at least three colors. For example, `extend = 1.5` makes the
-#'   edge bands 1.5 times their equal-width size. This can be useful at oblique
-#'   angles, where clipping to an arbitrary shape may otherwise leave little of
-#'   the first and last colors visible.
-#' @param weights An optional positive numeric vector specifying the relative
-#'   widths of the bands. Must have the same length as `colors`. If `NULL`, the
-#'   bands have equal nominal widths, subject to `extend`. When supplied, the
-#'   weights multiply the widths determined by `extend`, and the results are
-#'   normalized to span the pattern bounding box.
+#' @param extend A positive numeric multiplier applied to the weights of the
+#'   two outermost bands. A length-2 vector can be used to control each end
+#'   separately. Values greater than `1` increase the relative band widths,
+#'   while values less than `1` decrease them. This can be useful when clipping
+#'   to an irregular shape leaves too little of the outermost colors visible.
+#' @param weights An optional positive numeric vector, the same length as
+#'   `colors`, specifying the relative widths of the bands. If `NULL`, the
+#'   weights are equal. The two outermost weights are multiplied by `extend`.
 #' @param group A boolean passed to [grid::pattern()]. If `TRUE`, the pattern is
 #'   relative to the bounding box of all shapes drawn by a grob. If `FALSE`, the
 #'   pattern is relative to each individual shape.
@@ -34,9 +27,9 @@
 #'   parameter in [grid::gpar()].
 #'
 #' @details
-#' Band widths are defined along the direction in which the colors progress.
-#' With the default `extend = 1`, the complete projected extent of the pattern
-#' bounding box is divided into equal-width bands.
+#' Band widths are defined along the direction in which the colors progress. By
+#' default, the complete projected extent of the pattern bounding box is divided
+#' into equal-width bands.
 #'
 #' @export
 #' @family banded fills
@@ -89,23 +82,17 @@ banded_linear_fill <- function(
 
   n <- length(colors)
 
-  # With at least three colors, the two edge bands must leave positive
-  # space for the interior bands.
-  if (n > 2L && sum(extend) >= n) {
-    stop(
-      "The sum of the two `extend` values (after recycling a scalar) must be",
-      " less than `length(colors)`.",
-      call. = FALSE
-    )
-  }
-
-  if (is.null(weights)) weights <- rep(1, n)
   check_finite_number(weights, min_ex = 0, length = n, allow_null = TRUE)
+  if (is.null(weights)) weights <- rep(1, n)
+
+  if (n > 1L) {
+    # Apply the extension factor to the outermost bands.
+    weights[c(1L, n)] <- weights[c(1L, n)] * extend
+  }
 
   grob <- grid::gTree(
     colors = colors,
     angle = angle,
-    extend = extend,
     weights = weights,
     cl = "banded_linear_pattern_grob"
   )
@@ -152,20 +139,10 @@ makeContent.banded_linear_pattern_grob <- function(x) {
   span <- diff(limits)
   n <- length(x$colors)
 
-  # Calculate the original relative widths, including `extend`.
-  if (n <= 2L) {
-    widths <- rep(1, n)
-  } else {
-    widths <- c(
-      x$extend[1],
-      rep((n - sum(x$extend)) / (n - 2L), n - 2L),
-      x$extend[2]
-    )
-  }
-
-  # Apply custom weights and normalize to the projected span.
-  widths <- widths * x$weights
-  widths <- span * widths / sum(widths)
+  # Normalize the band widths to the projected span. For numerical stability,
+  # first normalize using the maximum weight before summing.
+  weights <- x$weights / max(x$weights)
+  widths <- span * weights / sum(weights)
 
   breaks <- limits[1] + c(0, cumsum(widths))
   breaks[length(breaks)] <- limits[2]

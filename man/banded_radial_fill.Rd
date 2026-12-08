@@ -31,8 +31,8 @@ entirely outside the filled shape.}
 either is supplied as a numeric value. See \code{\link[grid:unit]{grid::unit()}}.}
 
 \item{sides}{An optional integer specifying the number of sides of the
-concentric polygons. Must be at least 3. If \code{NULL} (the default), the bands
-are circular or elliptical.}
+concentric polygons. Must be at least \code{3}. If \code{NULL} (the default), the
+bands are circular or elliptical.}
 
 \item{aspect}{A positive number specifying the horizontal-to-vertical scaling
 ratio before rotation. A value of \code{1} produces circles/squares/regular
@@ -43,19 +43,14 @@ while values less than \code{1} stretch vertically.}
 \item{angle}{A number giving the counterclockwise rotation angle of the
 bands, in physical degrees.}
 
-\item{extend}{A positive number controlling the relative width of the
-outermost band. A value of \code{1} gives all bands equal radial widths. Values
-greater than \code{1} make the outermost band wider, with the intervening band
-boundaries redistributed accordingly. For example, \code{extend = 1.5} makes the
-outermost band 1.5 times its equal-width size. This can be useful when
-clipping to an irregular shape leaves little of the outermost color
-visible.}
+\item{extend}{A positive numeric multiplier applied to the weight of the
+outermost band. Values greater than \code{1} increase its relative width, while
+values less than \code{1} decrease it. This can be useful when clipping to an
+irregular shape leaves too little of the outermost color visible.}
 
-\item{weights}{An optional positive numeric vector specifying the relative
-widths of the bands. Must have the same length as \code{colors}. If \code{NULL}, the
-bands have equal nominal widths, subject to \code{extend}. When supplied, the
-weights multiply the widths determined by \code{extend}, and the results are
-normalized to the outermost band.}
+\item{weights}{An optional positive numeric vector, the same length as
+\code{colors}, specifying the relative widths of the bands. If \code{NULL}, the
+weights are equal. The outermost weight is multiplied by \code{extend}.}
 
 \item{group}{A boolean passed to \code{\link[grid:pattern]{grid::pattern()}}. If \code{TRUE}, the pattern is
 relative to the bounding box of all shapes drawn by a grob. If \code{FALSE}, the
@@ -104,7 +99,7 @@ grid::grid.polygon(
       colors = rainbow(6),
       x = 0.3,
       y = 0.7,
-      extend = 1.75
+      extend = 2.5
     )
   )
 )

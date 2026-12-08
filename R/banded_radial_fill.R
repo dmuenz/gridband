@@ -14,8 +14,8 @@
 #' @param default.units A string giving the default units for `x` and `y` when
 #'   either is supplied as a numeric value. See [grid::unit()].
 #' @param sides An optional integer specifying the number of sides of the
-#'   concentric polygons. Must be at least 3. If `NULL` (the default), the bands
-#'   are circular or elliptical.
+#'   concentric polygons. Must be at least `3`. If `NULL` (the default), the
+#'   bands are circular or elliptical.
 #' @param aspect A positive number specifying the horizontal-to-vertical scaling
 #'   ratio before rotation. A value of `1` produces circles/squares/regular
 #'   polygons, while other values produce elongated shapes like ellipses,
@@ -23,18 +23,13 @@
 #'   while values less than `1` stretch vertically.
 #' @param angle A number giving the counterclockwise rotation angle of the
 #'   bands, in physical degrees.
-#' @param extend A positive number controlling the relative width of the
-#'   outermost band. A value of `1` gives all bands equal radial widths. Values
-#'   greater than `1` make the outermost band wider, with the intervening band
-#'   boundaries redistributed accordingly. For example, `extend = 1.5` makes the
-#'   outermost band 1.5 times its equal-width size. This can be useful when
-#'   clipping to an irregular shape leaves little of the outermost color
-#'   visible.
-#' @param weights An optional positive numeric vector specifying the relative
-#'   widths of the bands. Must have the same length as `colors`. If `NULL`, the
-#'   bands have equal nominal widths, subject to `extend`. When supplied, the
-#'   weights multiply the widths determined by `extend`, and the results are
-#'   normalized to the outermost band.
+#' @param extend A positive numeric multiplier applied to the weight of the
+#'   outermost band. Values greater than `1` increase its relative width, while
+#'   values less than `1` decrease it. This can be useful when clipping to an
+#'   irregular shape leaves too little of the outermost color visible.
+#' @param weights An optional positive numeric vector, the same length as
+#'   `colors`, specifying the relative widths of the bands. If `NULL`, the
+#'   weights are equal. The outermost weight is multiplied by `extend`.
 #' @param group A boolean passed to [grid::pattern()]. If `TRUE`, the pattern is
 #'   relative to the bounding box of all shapes drawn by a grob. If `FALSE`, the
 #'   pattern is relative to each individual shape.
@@ -77,7 +72,7 @@
 #'       colors = rainbow(6),
 #'       x = 0.3,
 #'       y = 0.7,
-#'       extend = 1.75
+#'       extend = 2.5
 #'     )
 #'   )
 #' )
@@ -144,12 +139,11 @@ banded_radial_fill <- function(
 
   n <- length(colors)
 
-  if (n > 1L && extend > n - 1) {
-    stop("`extend` must not exceed `length(colors) - 1`.", call. = FALSE)
-  }
-
-  if (is.null(weights)) weights <- rep(1, n)
   check_finite_number(weights, min_ex = 0, length = n, allow_null = TRUE)
+  if (is.null(weights)) weights <- rep(1, n)
+
+  # Apply the extension factor to the outermost band.
+  weights[n] <- weights[n] * extend
 
   grob <- grid::gTree(
     center_x = x,
@@ -158,7 +152,6 @@ banded_radial_fill <- function(
     sides = sides,
     aspect = aspect,
     angle = angle,
-    extend = extend,
     weights = weights,
     cl = "banded_radial_pattern_grob"
   )
@@ -199,22 +192,10 @@ makeContent.banded_radial_pattern_grob <- function(x) {
 
   n <- length(x$colors)
 
-  # Calculate the original radial widths, including `extend`.
-  if (n == 1L) {
-    widths <- 1
-  } else if (n == 2L) {
-    widths <- c(1, x$extend)
-  } else {
-    widths <- c(
-      1,
-      rep((n - 1 - x$extend) / (n - 2L), n - 2L),
-      x$extend
-    )
-  }
-
-  # Apply custom weights and normalize.
-  widths <- widths * x$weights
-  widths <- outer_radius * widths / sum(widths)
+  # Normalize the band widths to the outer radius. For numerical stability,
+  # first normalize using the maximum weight before summing.
+  weights <- x$weights / max(x$weights)
+  widths <- outer_radius * weights / sum(weights)
 
   radii <- cumsum(widths)
   radii[n] <- outer_radius
