@@ -115,9 +115,9 @@ banded_radial_fill <- function(
   check_finite_number_or_unit(y)
   if (!grid::is.unit(y)) y <- grid::unit(y, default.units)
 
-  check_finite_number(aspect, positive = TRUE)
+  check_finite_number(aspect, min_ex = 0)
   check_finite_number(angle)
-  check_finite_number(extend, positive = TRUE)
+  check_finite_number(extend, min_ex = 0)
 
   n <- length(colors)
 
@@ -126,7 +126,7 @@ banded_radial_fill <- function(
   }
 
   if (is.null(weights)) weights <- rep(1, n)
-  check_finite_number(weights, positive = TRUE, length = n, allow_null = TRUE)
+  check_finite_number(weights, min_ex = 0, length = n, allow_null = TRUE)
 
   radial_grob <- grid::gTree(
     center_x = x,

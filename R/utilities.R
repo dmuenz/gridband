@@ -26,11 +26,13 @@ check_colors <- function(colors, colours) {
   return(colors)
 }
 
-# Validate a parameter that can be either a number or a grid unit.
+# Validate a numeric parameter.
 check_finite_number <- function(
   x,
-  positive = FALSE,
+  min_ex = NULL,
+  min_in = NULL,
   length = 1, # Must be either 1 number or 2 numbers indicating a range.
+  integer = FALSE,
   allow_null = FALSE,
   arg = deparse1(substitute(x))
 ) {
@@ -46,25 +48,38 @@ check_finite_number <- function(
     length(x) > length[2] ||
     !is.numeric(x) ||
     any(!is.finite(x)) ||
-    isTRUE(positive) && any(x <= 0)
+    !is.null(min_ex) && any(x <= min_ex) ||
+    !is.null(min_in) && any(x <  min_in) ||
+    isTRUE(integer) && any(x != floor(x))
   ) {
     what <- paste(
       "a",
-      if (isTRUE(positive)) "positive",
-      "finite",
-      if (all(length == 1)) {
-        "number"
-      } else if (diff(length) == 0) {
-        paste("numeric vector of length", length[1])
-      } else {
+      if (any(length > 1)) {
+        diff_len <- diff(length)
         paste(
-          "numeric vector of length",
-          length[1],
-          if (diff(length) == 1) "or" else "to",
-          length[2]
+          "vector of length",
+          if (diff_len == 0) {
+            length[1]
+          } else {
+            paste(
+              length,
+              collapse = if (diff_len == 1) " or " else if (diff_len > 1) " to "
+            )
+          },
+          "of"
         )
-      }
+      },
+      "finite",
+      if (!is.null(min_ex) && min_ex == 0) "positive",
+      paste0(
+        if (isTRUE(integer)) "integer" else "number",
+        if (any(length > 1)) "s"
+      ),
+      if (!is.null(min_ex) && min_ex != 0) paste(">",  min_ex),
+      if (!is.null(min_in) && min_in != 0) paste(">=", min_in)
     )
+
+    what <- trimws(gsub("  +", " ", what))
 
     if (isTRUE(allow_null)) what <- paste("`NULL` or", what)
 

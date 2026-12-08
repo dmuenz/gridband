@@ -83,7 +83,7 @@ banded_linear_fill <- function(
   )
 
   check_finite_number(angle)
-  check_finite_number(extend, positive = TRUE, length = 1:2)
+  check_finite_number(extend, min_ex = 0, length = 1:2)
 
   extend <- rep(extend, length.out = 2L)
 
@@ -100,7 +100,7 @@ banded_linear_fill <- function(
   }
 
   if (is.null(weights)) weights <- rep(1, n)
-  check_finite_number(weights, positive = TRUE, length = n, allow_null = TRUE)
+  check_finite_number(weights, min_ex = 0, length = n, allow_null = TRUE)
 
   linear_grob <- grid::gTree(
     colors = colors,
