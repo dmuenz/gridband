@@ -85,10 +85,10 @@ banded_linear_fill <- function(
   check_finite_number(weights, min_ex = 0, length = n, allow_null = TRUE)
   if (is.null(weights)) weights <- rep(1, n)
 
-  if (n > 1L) {
-    # Apply the extension factor to the outermost bands.
-    weights[c(1L, n)] <- weights[c(1L, n)] * extend
-  }
+  # Apply the extension factor to the outermost bands.
+  if (n > 1L) weights[c(1L, n)] <- weights[c(1L, n)] * extend
+
+  check_bool(group)
 
   grob <- grid::gTree(
     colors = colors,

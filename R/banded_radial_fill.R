@@ -145,6 +145,8 @@ banded_radial_fill <- function(
   # Apply the extension factor to the outermost band.
   weights[n] <- weights[n] * extend
 
+  check_bool(group)
+
   grob <- grid::gTree(
     center_x = x,
     center_y = y,

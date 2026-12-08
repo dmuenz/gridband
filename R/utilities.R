@@ -131,3 +131,11 @@ is_finite_number_or_unit <- function(x) {
 
   check(x)
 }
+
+check_bool <- function(x, arg = deparse1(substitute(x))) {
+  if (length(x) == 1L && is.logical(x) && !is.na(x)) {
+    return(NULL)
+  }
+
+  stop("`", arg, "` must be `TRUE` or `FALSE`.", call. = FALSE)
+}
