@@ -33,25 +33,18 @@ banded_linear_fill(
 
 - extend:
 
-  A positive numeric vector of length one or two controlling the
-  relative widths of the first and last bands. A scalar applies to both
-  bands; a length-two vector specifies their widths separately. A value
-  of `1` gives the corresponding edge band its nominal width. Values
-  greater than `1` make it wider, with the interior bands resized
-  accordingly. The sum of the two extension factors must be less than
-  the number of colors when there are at least three colors. For
-  example, `extend = 1.5` makes the edge bands 1.5 times their
-  equal-width size. This can be useful at oblique angles, where clipping
-  to an arbitrary shape may otherwise leave little of the first and last
+  A positive numeric multiplier applied to the weights of the two
+  outermost bands. A length-2 vector can be used to control each end
+  separately. Values greater than `1` increase the relative band widths,
+  while values less than `1` decrease them. This can be useful when
+  clipping to an irregular shape leaves too little of the outermost
   colors visible.
 
 - weights:
 
-  An optional positive numeric vector specifying the relative widths of
-  the bands. Must have the same length as `colors`. If `NULL`, the bands
-  have equal nominal widths, subject to `extend`. When supplied, the
-  weights multiply the widths determined by `extend`, and the results
-  are normalized to span the pattern bounding box.
+  An optional positive numeric vector, the same length as `colors`,
+  specifying the relative widths of the bands. If `NULL`, the weights
+  are equal. The two outermost weights are multiplied by `extend`.
 
 - group:
 
@@ -68,8 +61,8 @@ parameter in [`grid::gpar()`](https://rdrr.io/r/grid/gpar.html).
 ## Details
 
 Band widths are defined along the direction in which the colors
-progress. With the default `extend = 1`, the complete projected extent
-of the pattern bounding box is divided into equal-width bands.
+progress. By default, the complete projected extent of the pattern
+bounding box is divided into equal-width bands.
 
 ## See also
 

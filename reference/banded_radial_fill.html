@@ -90,8 +90,8 @@ either is supplied as a numeric value. See <code><a href="https://rdrr.io/r/grid
 
 <dt id="arg-sides">sides<a class="anchor" aria-label="anchor" href="#arg-sides"></a></dt>
 <dd><p>An optional integer specifying the number of sides of the
-concentric polygons. Must be at least 3. If <code>NULL</code> (the default), the bands
-are circular or elliptical.</p></dd>
+concentric polygons. Must be at least <code>3</code>. If <code>NULL</code> (the default), the
+bands are circular or elliptical.</p></dd>
 
 
 <dt id="arg-aspect">aspect<a class="anchor" aria-label="anchor" href="#arg-aspect"></a></dt>
@@ -108,21 +108,16 @@ bands, in physical degrees.</p></dd>
 
 
 <dt id="arg-extend">extend<a class="anchor" aria-label="anchor" href="#arg-extend"></a></dt>
-<dd><p>A positive number controlling the relative width of the
-outermost band. A value of <code>1</code> gives all bands equal radial widths. Values
-greater than <code>1</code> make the outermost band wider, with the intervening band
-boundaries redistributed accordingly. For example, <code>extend = 1.5</code> makes the
-outermost band 1.5 times its equal-width size. This can be useful when
-clipping to an irregular shape leaves little of the outermost color
-visible.</p></dd>
+<dd><p>A positive numeric multiplier applied to the weight of the
+outermost band. Values greater than <code>1</code> increase its relative width, while
+values less than <code>1</code> decrease it. This can be useful when clipping to an
+irregular shape leaves too little of the outermost color visible.</p></dd>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
-<dd><p>An optional positive numeric vector specifying the relative
-widths of the bands. Must have the same length as <code>colors</code>. If <code>NULL</code>, the
-bands have equal nominal widths, subject to <code>extend</code>. When supplied, the
-weights multiply the widths determined by <code>extend</code>, and the results are
-normalized to the outermost band.</p></dd>
+<dd><p>An optional positive numeric vector, the same length as
+<code>colors</code>, specifying the relative widths of the bands. If <code>NULL</code>, the
+weights are equal. The outermost weight is multiplied by <code>extend</code>.</p></dd>
 
 
 <dt id="arg-group">group<a class="anchor" aria-label="anchor" href="#arg-group"></a></dt>
@@ -178,7 +173,7 @@ geometrically similar, sharing the same aspect ratio and rotation.</p>
 <span class="r-in"><span>      colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/palettes.html" class="external-link">rainbow</a></span><span class="op">(</span><span class="fl">6</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>      x <span class="op">=</span> <span class="fl">0.3</span>,</span></span>
 <span class="r-in"><span>      y <span class="op">=</span> <span class="fl">0.7</span>,</span></span>
-<span class="r-in"><span>      extend <span class="op">=</span> <span class="fl">1.75</span></span></span>
+<span class="r-in"><span>      extend <span class="op">=</span> <span class="fl">2.5</span></span></span>
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>

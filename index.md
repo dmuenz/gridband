@@ -8,12 +8,12 @@ can tilt across a shape; radial bands with
 radiate from a chosen center.
 
 - [`banded_linear_fill()`](https://dmuenz.github.io/gridband/reference/banded_linear_fill.md):
-  supports rotation (`angle`), custom band widths (`weights`), and
-  control over the outer bands (`extend`).
+  supports rotation (`angle`) and custom band widths (`weights` and
+  `extend`).
 - [`banded_radial_fill()`](https://dmuenz.github.io/gridband/reference/banded_radial_fill.md):
-  supports custom centers (`x`, `y`), circular or polygonal shapes
-  (`sides`), aspect ratios (`aspect`), rotation (`angle`), band widths
-  (`weights`), and control over the outer bands (`extend`).
+  supports circular or polygonal shapes (`sides`), aspect ratios
+  (`aspect`), center location (`x`, `y`), rotation (`angle`), and band
+  widths (`weights` and `extend`).
 
 Use these banded fill patterns with grid grobs, in the `fill` parameter
 in [`grid::gpar()`](https://rdrr.io/r/grid/gpar.html), to create
@@ -60,7 +60,7 @@ fills <- list(
 
   banded_radial_fill(
     colors = c("#FF006E", "#FB5607", "#FFBE0B", "#3A86FF"),
-    sides = 3, angle = 90
+    sides = 3, angle = 90, extend = 0.9
   ),
   banded_radial_fill(
     colors = c("#0B132B", "#1C2541", "#3A506B", "#5BC0BE", "#6FFFE9"),

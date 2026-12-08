@@ -69,9 +69,9 @@
 <p><strong>gridband</strong> provides banded linear and radial fill patterns for R’s <strong>grid</strong> graphics. Linear bands with <code><a href="reference/banded_linear_fill.html">banded_linear_fill()</a></code> can tilt across a shape; radial bands with <code><a href="reference/banded_radial_fill.html">banded_radial_fill()</a></code> radiate from a chosen center.</p>
 <ul>
 <li>
-<code><a href="reference/banded_linear_fill.html">banded_linear_fill()</a></code>: supports rotation (<code>angle</code>), custom band widths (<code>weights</code>), and control over the outer bands (<code>extend</code>).</li>
+<code><a href="reference/banded_linear_fill.html">banded_linear_fill()</a></code>: supports rotation (<code>angle</code>) and custom band widths (<code>weights</code> and <code>extend</code>).</li>
 <li>
-<code><a href="reference/banded_radial_fill.html">banded_radial_fill()</a></code>: supports custom centers (<code>x</code>, <code>y</code>), circular or polygonal shapes (<code>sides</code>), aspect ratios (<code>aspect</code>), rotation (<code>angle</code>), band widths (<code>weights</code>), and control over the outer bands (<code>extend</code>).</li>
+<code><a href="reference/banded_radial_fill.html">banded_radial_fill()</a></code>: supports circular or polygonal shapes (<code>sides</code>), aspect ratios (<code>aspect</code>), center location (<code>x</code>, <code>y</code>), rotation (<code>angle</code>), and band widths (<code>weights</code> and <code>extend</code>).</li>
 </ul>
 <p>Use these banded fill patterns with grid grobs, in the <code>fill</code> parameter in <code><a href="https://rdrr.io/r/grid/gpar.html" class="external-link">grid::gpar()</a></code>, to create beautiful patterns.</p>
 <div class="section level2">
@@ -112,7 +112,7 @@
 <span></span>
 <span>  <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
 <span>    colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#FF006E"</span>, <span class="st">"#FB5607"</span>, <span class="st">"#FFBE0B"</span>, <span class="st">"#3A86FF"</span><span class="op">)</span>,</span>
-<span>    sides <span class="op">=</span> <span class="fl">3</span>, angle <span class="op">=</span> <span class="fl">90</span></span>
+<span>    sides <span class="op">=</span> <span class="fl">3</span>, angle <span class="op">=</span> <span class="fl">90</span>, extend <span class="op">=</span> <span class="fl">0.9</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="reference/banded_radial_fill.html">banded_radial_fill</a></span><span class="op">(</span></span>
 <span>    colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0B132B"</span>, <span class="st">"#1C2541"</span>, <span class="st">"#3A506B"</span>, <span class="st">"#5BC0BE"</span>, <span class="st">"#6FFFE9"</span><span class="op">)</span>,</span>

@@ -47,7 +47,7 @@ banded_radial_fill(
 - sides:
 
   An optional integer specifying the number of sides of the concentric
-  polygons. Must be at least 3. If `NULL` (the default), the bands are
+  polygons. Must be at least `3`. If `NULL` (the default), the bands are
   circular or elliptical.
 
 - aspect:
@@ -65,21 +65,16 @@ banded_radial_fill(
 
 - extend:
 
-  A positive number controlling the relative width of the outermost
-  band. A value of `1` gives all bands equal radial widths. Values
-  greater than `1` make the outermost band wider, with the intervening
-  band boundaries redistributed accordingly. For example, `extend = 1.5`
-  makes the outermost band 1.5 times its equal-width size. This can be
-  useful when clipping to an irregular shape leaves little of the
-  outermost color visible.
+  A positive numeric multiplier applied to the weight of the outermost
+  band. Values greater than `1` increase its relative width, while
+  values less than `1` decrease it. This can be useful when clipping to
+  an irregular shape leaves too little of the outermost color visible.
 
 - weights:
 
-  An optional positive numeric vector specifying the relative widths of
-  the bands. Must have the same length as `colors`. If `NULL`, the bands
-  have equal nominal widths, subject to `extend`. When supplied, the
-  weights multiply the widths determined by `extend`, and the results
-  are normalized to the outermost band.
+  An optional positive numeric vector, the same length as `colors`,
+  specifying the relative widths of the bands. If `NULL`, the weights
+  are equal. The outermost weight is multiplied by `extend`.
 
 - group:
 
@@ -136,7 +131,7 @@ grid::grid.polygon(
       colors = rainbow(6),
       x = 0.3,
       y = 0.7,
-      extend = 1.75
+      extend = 2.5
     )
   )
 )

@@ -77,24 +77,17 @@ progressing from bottom to top.</p></dd>
 
 
 <dt id="arg-extend">extend<a class="anchor" aria-label="anchor" href="#arg-extend"></a></dt>
-<dd><p>A positive numeric vector of length one or two controlling the
-relative widths of the first and last bands. A scalar applies to both
-bands; a length-two vector specifies their widths separately. A value of
-<code>1</code> gives the corresponding edge band its nominal width. Values greater
-than <code>1</code> make it wider, with the interior bands resized accordingly. The
-sum of the two extension factors must be less than the number of colors
-when there are at least three colors. For example, <code>extend = 1.5</code> makes the
-edge bands 1.5 times their equal-width size. This can be useful at oblique
-angles, where clipping to an arbitrary shape may otherwise leave little of
-the first and last colors visible.</p></dd>
+<dd><p>A positive numeric multiplier applied to the weights of the
+two outermost bands. A length-2 vector can be used to control each end
+separately. Values greater than <code>1</code> increase the relative band widths,
+while values less than <code>1</code> decrease them. This can be useful when clipping
+to an irregular shape leaves too little of the outermost colors visible.</p></dd>
 
 
 <dt id="arg-weights">weights<a class="anchor" aria-label="anchor" href="#arg-weights"></a></dt>
-<dd><p>An optional positive numeric vector specifying the relative
-widths of the bands. Must have the same length as <code>colors</code>. If <code>NULL</code>, the
-bands have equal nominal widths, subject to <code>extend</code>. When supplied, the
-weights multiply the widths determined by <code>extend</code>, and the results are
-normalized to span the pattern bounding box.</p></dd>
+<dd><p>An optional positive numeric vector, the same length as
+<code>colors</code>, specifying the relative widths of the bands. If <code>NULL</code>, the
+weights are equal. The two outermost weights are multiplied by <code>extend</code>.</p></dd>
 
 
 <dt id="arg-group">group<a class="anchor" aria-label="anchor" href="#arg-group"></a></dt>
@@ -110,9 +103,9 @@ parameter in <code><a href="https://rdrr.io/r/grid/gpar.html" class="external-li
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Band widths are defined along the direction in which the colors progress.
-With the default <code>extend = 1</code>, the complete projected extent of the pattern
-bounding box is divided into equal-width bands.</p>
+    <p>Band widths are defined along the direction in which the colors progress. By
+default, the complete projected extent of the pattern bounding box is divided
+into equal-width bands.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
