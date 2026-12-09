@@ -24,6 +24,8 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![R-CMD-check](https://github.com/dmuenz/gridband/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/dmuenz/gridband/actions/workflows/R-CMD-check.yaml)
+[![Codecov test coverage](https://codecov.io/gh/dmuenz/gridband/graph/badge.svg)](https://app.codecov.io/gh/dmuenz/gridband)
 <!-- badges: end -->
 
 **gridband** provides banded linear and radial fill patterns for R's **grid**
