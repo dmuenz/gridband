@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='288.00pt' height='288.00pt' viewBox='0 0 288.00 288.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHwyODguMDB8MC4wMHwyODguMDA='>
+    <rect x='0.00' y='0.00' width='288.00' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwyODguMDB8MC4wMHwyODguMDA=)'>
+</g>
+<defs>
+<pattern id='pat-0' patternUnits='userSpaceOnUse'  width='288.00' height='288.00' x='0.00' y='288.00'>
+<g transform='translate(-0.00,0.00)'>
+<path d='M 42.62,-31.60 L 12.47,147.59 L 164.09,321.82 L 287.95,250.31 L 212.88,31.88 Z' style='fill-rule: evenodd; fill: #FF0000; stroke: none;' />
+<path d='M -24.97,-148.67 L -75.22,149.98 L 177.49,440.37 L 383.92,321.18 L 258.79,-42.86 ZM 76.41,26.93 L 56.31,146.39 L 157.39,262.55 L 239.97,214.87 L 189.92,69.25 Z' style='fill-rule: evenodd; fill: #FFFF00; stroke: none;' />
+<path d='M -58.77,-207.21 L -119.07,151.18 L 184.18,499.64 L 431.90,356.62 L 281.75,-80.24 ZM 8.82,-90.14 L -31.38,148.79 L 170.79,381.10 L 335.94,285.75 L 235.83,-5.49 Z' style='fill-rule: evenodd; fill: #0000FF; stroke: none;' />
+</g>
+</pattern>
+</defs>
+<g clip-path='url(#cpMC4wMHwyODguMDB8MC4wMHwyODguMDA=)'>
+<rect x='0.00' y='0.00' width='288.00' height='288.00' style='stroke-width: 0.75; stroke: none; fill: url(#pat-0);' />
+</g>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='288.00pt' height='288.00pt' viewBox='0 0 288.00 288.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHwyODguMDB8MC4wMHwyODguMDA='>
+    <rect x='0.00' y='0.00' width='288.00' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwyODguMDB8MC4wMHwyODguMDA=)'>
+</g>
+<defs>
+<pattern id='pat-0' patternUnits='userSpaceOnUse'  width='288.00' height='288.00' x='0.00' y='288.00'>
+<g transform='translate(-0.00,0.00)'>
+<path d='M 154.09,60.13 L 84.58,100.26 L 103.29,212.93 L 191.51,285.47 L 261.02,245.34 L 242.31,132.67 Z' style='fill-rule: evenodd; fill: #264653; stroke: none;' />
+<path d='M 140.05,-24.37 L 18.42,45.85 L 51.17,243.03 L 205.55,369.97 L 327.18,299.75 L 294.43,102.57 ZM 163.44,116.46 L 128.69,136.53 L 138.05,192.86 L 182.16,229.14 L 216.91,209.07 L 207.55,152.74 Z' style='fill-rule: evenodd; fill: #2A9D8F; stroke: none;' />
+<path d='M 128.36,-94.79 L -36.72,0.51 L 7.72,268.11 L 217.24,440.39 L 382.32,345.09 L 337.88,77.49 ZM 144.73,3.79 L 40.47,63.99 L 68.54,232.99 L 200.87,341.81 L 305.13,281.61 L 277.06,112.61 Z' style='fill-rule: evenodd; fill: #E9C46A; stroke: none;' />
+<path d='M 121.34,-137.04 L -69.80,-26.69 L -18.34,283.16 L 224.26,482.64 L 415.40,372.29 L 363.94,62.44 ZM 135.37,-52.54 L -3.64,27.72 L 33.79,253.06 L 210.23,398.14 L 349.24,317.88 L 311.81,92.54 Z' style='fill-rule: evenodd; fill: #E76F51; stroke: none;' />
+</g>
+</pattern>
+</defs>
+<g clip-path='url(#cpMC4wMHwyODguMDB8MC4wMHwyODguMDA=)'>
+<rect x='0.00' y='0.00' width='288.00' height='288.00' style='stroke-width: 0.75; stroke: none; fill: url(#pat-0);' />
+</g>
+</g>
+</svg>
