@@ -40,17 +40,17 @@ hex_logo <- function() {
 
   draw_hexagon(
     expand = inner_hex_expand,
-    fill = gridband::banded_linear_fill(
+    fill = banded_linear_fill(
       colours = c("#E76F51", "#E9A23B", "#A7C957", "#45B5A5", "#6099BB", "#B181D5"),
       angle = -45,
-      extend = 1.5
+      extend = 2
     ),
     col = NA
   )
 
   draw_hexagon(
     expand = inner_hex_expand,
-    fill = gridband::banded_radial_fill(
+    fill = banded_radial_fill(
       colours = c("#E76F51", NA, "#34495E"),
       weights = c(0.7, 1.1, 1)
     ),
