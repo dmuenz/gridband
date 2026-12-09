@@ -83,7 +83,7 @@ banded_linear_fill <- function(
   n <- length(colors)
 
   check_finite_number(weights, min_ex = 0, length = n, allow_null = TRUE)
-  if (is.null(weights)) weights <- rep(1, n)
+  weights <- if (is.null(weights)) rep(1, n) else weights / max(weights)
 
   # Apply the extension factor to the outermost bands.
   if (n > 1L) weights[c(1L, n)] <- weights[c(1L, n)] * extend
@@ -113,7 +113,7 @@ makeContent.banded_linear_pattern_grob <- function(x) {
   width <- grid::convertWidth(grid::unit(1, "npc"), "inch", valueOnly = TRUE)
   height <- grid::convertHeight(grid::unit(1, "npc"), "inch", valueOnly = TRUE)
 
-  theta <- x$angle * pi / 180
+  theta <- x$angle * (pi / 180)
 
   # Physical directions of color progression and band boundaries.
   normal <- c(cos(theta), sin(theta))

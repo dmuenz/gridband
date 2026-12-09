@@ -140,7 +140,7 @@ banded_radial_fill <- function(
   n <- length(colors)
 
   check_finite_number(weights, min_ex = 0, length = n, allow_null = TRUE)
-  if (is.null(weights)) weights <- rep(1, n)
+  weights <- if (is.null(weights)) rep(1, n) else weights / max(weights)
 
   # Apply the extension factor to the outermost band.
   weights[n] <- weights[n] * extend
@@ -177,7 +177,7 @@ makeContent.banded_radial_pattern_grob <- function(x) {
   width <- grid::convertWidth(grid::unit(1, "npc"), "inch", valueOnly = TRUE)
   height <- grid::convertHeight(grid::unit(1, "npc"), "inch", valueOnly = TRUE)
 
-  theta <- x$angle * pi / 180
+  theta <- x$angle * (pi / 180)
   cos_theta <- cos(theta)
   sin_theta <- sin(theta)
 
