@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='288.00pt' height='288.00pt' viewBox='0 0 288.00 288.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHwyODguMDB8MC4wMHwyODguMDA='>
+    <rect x='0.00' y='0.00' width='288.00' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwyODguMDB8MC4wMHwyODguMDA=)'>
+</g>
+<defs>
+<pattern id='pat-0' patternUnits='userSpaceOnUse'  width='230.40' height='230.40' x='28.80' y='259.20'>
+<g transform='translate(-28.80,-28.80)'>
+<polygon points='170.63,504.86 306.92,426.18 -18.92,-138.18 -155.20,-59.50 ' style='stroke-width: 0.75; stroke: none; fill: #FF0000;' />
+<polygon points='261.49,452.41 397.77,373.73 71.94,-190.64 -64.35,-111.95 ' style='stroke-width: 0.75; stroke: none; fill: #FFFF00;' />
+<polygon points='352.35,399.95 443.20,347.50 117.37,-216.86 26.51,-164.41 ' style='stroke-width: 0.75; stroke: none; fill: #0000FF;' />
+</g>
+</pattern>
+</defs>
+<g clip-path='url(#cpMC4wMHwyODguMDB8MC4wMHwyODguMDA=)'>
+<polygon points='28.80,216.00 158.40,259.20 259.20,158.40 216.00,28.80 72.00,57.60 144.00,144.00 ' style='stroke-width: 0.75; fill: url(#pat-0);' />
+</g>
+</g>
+</svg>

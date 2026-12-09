@@ -174,3 +174,19 @@ test_that("group controls pattern sharing", {
     function() draw(FALSE)
   )
 })
+
+test_that("radial bands fill irregular shape", {
+  expect_doppelganger(
+    "radial - irregular",
+    function() {
+      grid::grid.newpage()
+      grid::grid.polygon(
+        x = c(0.10, 0.55, 0.90, 0.75, 0.25, 0.50),
+        y = c(0.25, 0.10, 0.45, 0.90, 0.80, 0.50),
+        gp = grid::gpar(
+          fill = banded_radial_fill(colors = c("red", "yellow", "blue"))
+        )
+      )
+    }
+  )
+})
