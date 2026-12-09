@@ -30,9 +30,8 @@ entirely outside the filled shape.}
 \item{default.units}{A string giving the default units for \code{x} and \code{y} when
 either is supplied as a numeric value. See \code{\link[grid:unit]{grid::unit()}}.}
 
-\item{sides}{An optional integer specifying the number of sides of the
-concentric polygons. Must be at least \code{3}. If \code{NULL} (the default), the
-bands are circular or elliptical.}
+\item{sides}{Number of polygon sides (integer >= \code{3}), or \code{NULL} for
+circles or ellipses. Values greater than \code{1000} are treated as \code{NULL}.}
 
 \item{aspect}{A positive number specifying the horizontal-to-vertical scaling
 ratio before rotation. A value of \code{1} produces circles/squares/regular
@@ -72,8 +71,7 @@ even-sided polygons have a horizontal top edge before rotation. All bands are
 geometrically similar, sharing the same aspect ratio and rotation.
 }
 \examples{
-# Draw a rectangle filled with concentric circles. For rectangles,
-# the default `extend = 1` usually works well.
+# Draw a rectangle filled with concentric circles.
 grid::grid.newpage()
 grid::grid.rect(
   width = 0.9,
@@ -87,9 +85,9 @@ grid::grid.rect(
   )
 )
 
-# Draw an irregular shape filled with concentric circles. For non-rectangles,
-# increasing `extend` is usually helpful to make the outermost circle more
-# visible. Finding the right value requires trial and error.
+# Draw an irregular shape filled with concentric circles. For examples like
+# this, increasing `extend` is usually helpful to make the outermost circle
+# more visible. Finding the right value requires trial and error.
 grid::grid.newpage()
 grid::grid.polygon(
   x = c(0.10, 0.55, 0.90, 0.75, 0.25),

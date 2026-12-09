@@ -13,9 +13,8 @@
 #'   entirely outside the filled shape.
 #' @param default.units A string giving the default units for `x` and `y` when
 #'   either is supplied as a numeric value. See [grid::unit()].
-#' @param sides An optional integer specifying the number of sides of the
-#'   concentric polygons. Must be at least `3`. If `NULL` (the default), the
-#'   bands are circular or elliptical.
+#' @param sides Number of polygon sides (integer >= `3`), or `NULL` for
+#'   circles or ellipses. Values greater than `1000` are treated as `NULL`.
 #' @param aspect A positive number specifying the horizontal-to-vertical scaling
 #'   ratio before rotation. A value of `1` produces circles/squares/regular
 #'   polygons, while other values produce elongated shapes like ellipses,
@@ -45,8 +44,7 @@
 #' @export
 #' @family banded fills
 #' @examples
-#' # Draw a rectangle filled with concentric circles. For rectangles,
-#' # the default `extend = 1` usually works well.
+#' # Draw a rectangle filled with concentric circles.
 #' grid::grid.newpage()
 #' grid::grid.rect(
 #'   width = 0.9,
@@ -60,9 +58,9 @@
 #'   )
 #' )
 #'
-#' # Draw an irregular shape filled with concentric circles. For non-rectangles,
-#' # increasing `extend` is usually helpful to make the outermost circle more
-#' # visible. Finding the right value requires trial and error.
+#' # Draw an irregular shape filled with concentric circles. For examples like
+#' # this, increasing `extend` is usually helpful to make the outermost circle
+#' # more visible. Finding the right value requires trial and error.
 #' grid::grid.newpage()
 #' grid::grid.polygon(
 #'   x = c(0.10, 0.55, 0.90, 0.75, 0.25),
@@ -133,6 +131,8 @@ banded_radial_fill <- function(
   if (!grid::is.unit(y)) y <- grid::unit(y, default.units)
 
   check_finite_number(sides, min_in = 3, integer = TRUE, allow_null = TRUE)
+  if (!is.null(sides) && sides > 1000L) sides <- NULL
+
   check_finite_number(aspect, min_ex = 0)
   check_finite_number(angle)
   check_finite_number(extend, min_ex = 0)
