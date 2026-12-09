@@ -87,6 +87,7 @@ test_that("group controls pattern sharing", {
       gp = grid::gpar(
         fill = banded_linear_fill(
           colors = c("red", "yellow", "blue"),
+          angle = 30,
           group = group
         ),
         col = NA

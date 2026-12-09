@@ -30,9 +30,9 @@
 <defs>
 <pattern id='pat-0' patternUnits='userSpaceOnUse'  width='288.00' height='288.00' x='0.00' y='288.00'>
 <g transform='translate(-0.00,0.00)'>
-<polygon points='177.29,595.08 347.65,496.73 -59.65,-208.73 -230.00,-110.37 ' style='stroke-width: 0.75; stroke: none; fill: #FF0000;' />
-<polygon points='290.86,529.51 461.22,431.16 53.92,-274.30 -116.43,-175.94 ' style='stroke-width: 0.75; stroke: none; fill: #FFFF00;' />
-<polygon points='404.43,463.94 518.00,398.37 110.71,-307.08 -2.86,-241.51 ' style='stroke-width: 0.75; stroke: none; fill: #0000FF;' />
+<polygon points='0.00,551.29 144.00,551.29 144.00,-263.29 0.00,-263.29 ' style='stroke-width: 0.75; stroke: none; fill: #FF0000;' />
+<polygon points='96.00,551.29 240.00,551.29 240.00,-263.29 96.00,-263.29 ' style='stroke-width: 0.75; stroke: none; fill: #FFFF00;' />
+<polygon points='192.00,551.29 288.00,551.29 288.00,-263.29 192.00,-263.29 ' style='stroke-width: 0.75; stroke: none; fill: #0000FF;' />
 </g>
 </pattern>
 </defs>
