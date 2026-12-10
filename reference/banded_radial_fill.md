@@ -46,9 +46,8 @@ banded_radial_fill(
 
 - sides:
 
-  An optional integer specifying the number of sides of the concentric
-  polygons. Must be at least `3`. If `NULL` (the default), the bands are
-  circular or elliptical.
+  Number of polygon sides (integer \>= `3`), or `NULL` for circles or
+  ellipses. Values greater than `1000` are treated as `NULL`.
 
 - aspect:
 
@@ -95,6 +94,12 @@ even-sided polygons have a horizontal top edge before rotation. All
 bands are geometrically similar, sharing the same aspect ratio and
 rotation.
 
+Rendering requires a graphics device that supports grid pattern fills
+and filled paths. See the notes about this on the
+[`grid::pattern()`](https://rdrr.io/r/grid/patterns.html) and
+[`grid::fillGrob()`](https://rdrr.io/r/grid/grid.stroke.html) help
+pages.
+
 ## See also
 
 Other banded fills:
@@ -103,8 +108,7 @@ Other banded fills:
 ## Examples
 
 ``` r
-# Draw a rectangle filled with concentric circles. For rectangles,
-# the default `extend = 1` usually works well.
+# Draw a rectangle filled with concentric circles.
 grid::grid.newpage()
 grid::grid.rect(
   width = 0.9,
@@ -119,9 +123,9 @@ grid::grid.rect(
 )
 
 
-# Draw an irregular shape filled with concentric circles. For non-rectangles,
-# increasing `extend` is usually helpful to make the outermost circle more
-# visible. Finding the right value requires trial and error.
+# Draw an irregular shape filled with concentric circles. For examples like
+# this, increasing `extend` is usually helpful to make the outermost circle
+# more visible. Finding the right value requires trial and error.
 grid::grid.newpage()
 grid::grid.polygon(
   x = c(0.10, 0.55, 0.90, 0.75, 0.25),

@@ -9,7 +9,7 @@ and may be drawn at an arbitrary angle.
 ``` r
 banded_linear_fill(
   colors,
-  angle = 30,
+  angle = 0,
   extend = 1,
   weights = NULL,
   group = TRUE,
@@ -64,6 +64,10 @@ Band widths are defined along the direction in which the colors
 progress. By default, the complete projected extent of the pattern
 bounding box is divided into equal-width bands.
 
+Rendering requires a graphics device that supports grid pattern fills.
+See the note about this on the
+[`grid::pattern()`](https://rdrr.io/r/grid/patterns.html) help page.
+
 ## See also
 
 Other banded fills:
@@ -72,8 +76,7 @@ Other banded fills:
 ## Examples
 
 ``` r
-# Draw a rectangle filled with parallel bars. For rectangles, the default
-# `extend = 1` usually works well.
+# Draw a rectangle filled with parallel bands.
 grid::grid.newpage()
 grid::grid.rect(
   width = 0.9,
@@ -82,24 +85,26 @@ grid::grid.rect(
 )
 
 
-# Draw an irregular shape filled with parallel bars. For non-rectangles,
-# increasing `extend` is usually helpful to make the outermost bars more
-# visible. Finding the right value requires trial and error.
+# Draw an irregular shape filled with angled parallel bars. In examples like
+# this, increasing `extend` is usually helpful to make the outermost bars
+# more visible. Finding the right value requires trial and error.
 grid::grid.newpage()
 grid::grid.polygon(
   x = c(0.10, 0.55, 0.90, 0.75, 0.25),
   y = c(0.25, 0.10, 0.45, 0.90, 0.80),
-  gp = grid::gpar(fill = banded_linear_fill(rainbow(6), extend = 1.3))
+  gp = grid::gpar(fill = banded_linear_fill(
+    colors = rainbow(6), angle = 30, extend = c(1.3, 2)
+  ))
 )
 
 
-# Example using different angle and weights.
+# Example using different weights.
 grid::grid.newpage()
 grid::grid.rect(
   width = 0.9,
   height = 0.9,
   gp = grid::gpar(
-    fill = banded_linear_fill(colors = rainbow(6), angle = 0, weights = 1:6)
+    fill = banded_linear_fill(colors = rainbow(6), weights = 1:6)
   )
 )
 ```
