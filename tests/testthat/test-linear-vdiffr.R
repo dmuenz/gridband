@@ -14,7 +14,7 @@ test_that("rotated linear bands render correctly", {
     "linear - rotated",
     function() draw_linear_fill(
       colors = c("red", "yellow", "blue"),
-      angle = 45
+      angle = 40
     )
   )
 })
