@@ -50,6 +50,9 @@ may be drawn at an arbitrary angle.
 Band widths are defined along the direction in which the colors progress. By
 default, the complete projected extent of the pattern bounding box is divided
 into equal-width bands.
+
+Rendering requires a graphics device that supports grid pattern fills. See
+the note about this on the \code{\link[grid:pattern]{grid::pattern()}} help page.
 }
 \examples{
 # Draw a rectangle filled with parallel bands.

@@ -69,6 +69,10 @@ bounding box of the grob to which the pattern is applied.
 For polygonal fills, odd-sided polygons have a vertex at the top, while
 even-sided polygons have a horizontal top edge before rotation. All bands are
 geometrically similar, sharing the same aspect ratio and rotation.
+
+Rendering requires a graphics device that supports grid pattern fills and
+filled paths. See the notes about this on the \code{\link[grid:pattern]{grid::pattern()}} and
+\code{\link[grid:fillGrob]{grid::fillGrob()}} help pages.
 }
 \examples{
 # Draw a rectangle filled with concentric circles.

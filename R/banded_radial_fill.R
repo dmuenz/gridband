@@ -41,6 +41,10 @@
 #' even-sided polygons have a horizontal top edge before rotation. All bands are
 #' geometrically similar, sharing the same aspect ratio and rotation.
 #'
+#' Rendering requires a graphics device that supports grid pattern fills and
+#' filled paths. See the notes about this on the [grid::pattern()] and
+#' [grid::fillGrob()] help pages.
+#'
 #' @export
 #' @family banded fills
 #' @examples

@@ -31,6 +31,9 @@
 #' default, the complete projected extent of the pattern bounding box is divided
 #' into equal-width bands.
 #'
+#' Rendering requires a graphics device that supports grid pattern fills. See
+#' the note about this on the [grid::pattern()] help page.
+#'
 #' @export
 #' @family banded fills
 #' @examples
