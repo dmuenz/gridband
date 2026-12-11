@@ -2,7 +2,7 @@ Package: gridband
 Title: Banded Color Fills for Grid Graphics
 Version: 0.1.0
 Authors@R:
-    person("Daniel", "Muenz", , "dmuenz@gmail.com", role = c("aut", "cre"),
+    person("Daniel", "Muenz", , "dmuenz@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0002-6701-2298"))
 Description: Provides linear and radial banded color fills for arbitrary
     shapes in R's 'grid' graphics system. Supports customizable colors and
