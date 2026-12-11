@@ -33,7 +33,7 @@
 #'   relative to the bounding box of all shapes drawn by a grob. If `FALSE`, the
 #'   pattern is relative to each individual shape.
 #'
-#' @return A `GridPattern` object suitable for use as the `fill` graphical
+#' @returns A `GridPattern` object suitable for use as the `fill` graphical
 #'   parameter in [grid::gpar()].
 #'
 #' @details
