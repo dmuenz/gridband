@@ -31,7 +31,13 @@ in `grid::gpar()`, to create beautiful patterns.
 
 ## Installation
 
-You can install the development version of **gridband** like so:
+Install the released version of **gridband** from CRAN:
+
+``` r
+install.packages("gridband")
+```
+
+Or install the development version from GitHub with:
 
 ``` r
 # install.packages("pak")
